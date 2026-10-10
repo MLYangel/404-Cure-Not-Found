@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>404: Cure Not Found — Game</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="game-page">
+
+<main class="game-container">
+
+    <header class="game-header">
+        <div>
+            <div class="error-code small-code">404</div>
+            <h1>CURE NOT FOUND</h1>
+        </div>
+
+        <div class="room-info">
+            <span>КОМНАТА</span>
+            <strong id="room-code">-----</strong>
+        </div>
+
+        <button id="leave-game" class="menu-button">
+            ВЫЙТИ
+        </button>
+    </header>
+
+    <section class="status-panel">
+        <div>
+            <span>СТАТУС СИСТЕМЫ</span>
+            <strong id="system-status">ОЖИДАНИЕ ИГРОКОВ</strong>
+        </div>
+
+        <div>
+            <span>ЗАРАЖЁННЫЕ ФАЙЛЫ</span>
+            <strong id="infected-count">0</strong>
+        </div>
+
+        <div>
+            <span>ТВОИ ОЧКИ</span>
+            <strong id="player-points">0</strong>
+        </div>
+
+        <div>
+            <span>ВРЕМЯ</span>
+            <strong id="game-timer">--:--</strong>
+        </div>
+    </section>
+
+    <section id="role-selection" class="menu-panel">
+        <h2>ВЫБОР СТОРОНЫ</h2>
+        <p>Выбери роль. Второй игрок должен выбрать противоположную.</p>
+
+        <div class="role-buttons">
+            <button id="choose-virus" class="menu-button virus-button">
+                ☣ VIRUS
+                <span>Заражай систему и мешай противнику.</span>
+            </button>
+
+            <button id="choose-antivirus" class="menu-button antivirus-button">
+                🛡 ANTIVIRUS
+                <span>Ищи угрозы и очищай компьютер.</span>
+            </button>
+        </div>
+
+        <p id="role-message" class="menu-message">
+            Ожидание выбора роли...
+        </p>
+    </section>
+
+    <section id="game-interface" class="game-layout" hidden>
+
+        <section class="computer-panel">
+            <div class="panel-heading">
+                <h2>МОЙ КОМПЬЮТЕР</h2>
+                <span id="computer-state">SYSTEM ONLINE</span>
+            </div>
+
+            <div class="system-toolbar">
+                <button id="scan-system" class="menu-button">
+                    СКАНИРОВАТЬ
+                </button>
+
+                <button id="open-task-manager" class="menu-button">
+                    ДИСПЕТЧЕР ЗАДАЧ
+                </button>
+
+                <button id="open-quarantine" class="menu-button">
+                    КАРАНТИН
+                </button>
+            </div>
+
+            <div class="file-list-header">
+                <span>ИМЯ ФАЙЛА</span>
+                <span>РАЗМЕР</span>
+                <span>СОСТОЯНИЕ</span>
+            </div>
+
+            <div id="file-list" class="file-list">
+                <p class="empty-message">
+                    Подключение к виртуальной системе...
+                </p>
+            </div>
+
+            <p id="game-message" class="menu-message"></p>
+        </section>
+
+        <aside class="action-panel">
+            <h2>ПАНЕЛЬ ДЕЙСТВИЙ</h2>
+
+            <div id="virus-actions" hidden>
+                <h3>ИНСТРУМЕНТЫ ВИРУСА</h3>
+
+                <button id="infect-file" class="menu-button">
+                    ЗАРАЗИТЬ ФАЙЛ
+                </button>
+
+                <button id="popup-attack" class="menu-button">
+                    ВСПЛЫВАЮЩИЕ ОКНА
+                </button>
+
+                <button id="jam-attack" class="menu-button">
+                    ПОМЕХИ СИСТЕМЕ
+                </button>
+
+                <button id="quarantine-attack" class="menu-button">
+                    АТАКОВАТЬ КАРАНТИН
+                </button>
+            </div>
+
+            <div id="antivirus-actions" hidden>
+                <h3>ИНСТРУМЕНТЫ АНТИВИРУСА</h3>
+
+                <button id="clean-file" class="menu-button">
+                    ОЧИСТИТЬ ФАЙЛ
+                </button>
+
+                <button id="quarantine-file" class="menu-button">
+                    ПОМЕСТИТЬ В КАРАНТИН
+                </button>
+
+                <button id="upgrade-scan" class="menu-button">
+                    УЛУЧШИТЬ СКАНИРОВАНИЕ
+                </button>
+
+                <button id="upgrade-clean" class="menu-button">
+                    УСКОРИТЬ ОЧИСТКУ
+                </button>
+            </div>
+
+            <div id="operation-panel" hidden>
+                <h3 id="operation-title">ОПЕРАЦИЯ</h3>
+                <p id="operation-description">Выполняется...</p>
+
+                <div class="progress-track">
+                    <div id="operation-progress" class="progress-fill"></div>
+                </div>
+
+                <button id="cancel-operation" class="menu-button">
+                    ОТМЕНИТЬ
+                </button>
+            </div>
+
+            <div id="task-manager-panel" hidden>
+                <h3>ДИСПЕТЧЕР ЗАДАЧ</h3>
+
+                <p>ЗАГРУЗКА ПРОЦЕССОРА</p>
+                <strong id="cpu-load">0%</strong>
+
+                <p>ИСПОЛЬЗОВАНИЕ ПАМЯТИ</p>
+                <strong id="ram-load">0%</strong>
+
+                <div id="process-list"></div>
+
+                <button id="close-task-manager" class="menu-button">
+                    ЗАКРЫТЬ
+                </button>
+            </div>
+
+            <div id="quarantine-panel" hidden>
+                <h3>КАРАНТИН</h3>
+                <div id="quarantine-list"></div>
+
+                <button id="close-quarantine" class="menu-button">
+                    ЗАКРЫТЬ
+                </button>
+            </div>
+        </aside>
+
+    </section>
+
+    <section id="waiting-panel" class="menu-panel">
+        <h2>СОЕДИНЕНИЕ УСТАНОВЛЕНО</h2>
+        <p id="waiting-message">
+            Ожидаем второго игрока...
+        </p>
+        <div class="loading-indicator">CONNECTING...</div>
+    </section>
+
+    <section id="result-panel" class="menu-panel" hidden>
+        <h2 id="result-title">ИГРА ОКОНЧЕНА</h2>
+        <p id="result-message"></p>
+
+        <button id="return-menu" class="menu-button primary">
+            В ГЛАВНОЕ МЕНЮ
+        </button>
+    </section>
+
+    <footer>
+        <span>404: CURE NOT FOUND</span>
+        <span>MULTIPLAYER PROTOTYPE</span>
+    </footer>
+
+</main>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+
+</body>
+</html>

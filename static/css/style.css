@@ -1,0 +1,459 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #080b10;
+    --panel: #10151d;
+    --panel-light: #171e28;
+
+    --text: #e8edf2;
+    --muted: #7e8995;
+
+    --green: #49e08b;
+    --green-dark: #1f8a55;
+
+    --red: #ff4d5a;
+    --red-dark: #8f2932;
+
+    --blue: #4da6ff;
+    --border: #27313d;
+}
+
+/* =========================================================
+   ОСНОВА
+   ========================================================= */
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: var(--bg);
+    color: var(--text);
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* =========================================================
+   ГЛАВНОЕ МЕНЮ
+   ========================================================= */
+
+.menu-page {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #111923 0%,
+            #080b10 60%
+        );
+}
+
+/* =========================================================
+   КОНТЕЙНЕР
+   ========================================================= */
+
+.menu-container {
+    width: 100%;
+    max-width: 700px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 28px;
+}
+
+/* =========================================================
+   ЛОГО
+   ========================================================= */
+
+.logo-section {
+    text-align: center;
+
+    padding: 10px;
+}
+
+.error-code {
+    font-size: 110px;
+    line-height: 0.9;
+
+    font-weight: 900;
+
+    letter-spacing: 8px;
+
+    color: var(--red);
+
+    text-shadow:
+        0 0 10px rgba(255, 77, 90, 0.5),
+        0 0 35px rgba(255, 77, 90, 0.2);
+}
+
+.logo-section h1 {
+    margin-top: 15px;
+
+    font-size: 34px;
+
+    letter-spacing: 7px;
+
+    font-weight: 800;
+}
+
+.subtitle {
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    letter-spacing: 4px;
+}
+
+/* =========================================================
+   ПАНЕЛЬ МЕНЮ
+   ========================================================= */
+
+.menu-panel {
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    padding: 30px;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.45);
+
+    position: relative;
+}
+
+.menu-panel::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 12px rgba(73, 224, 139, 0.5);
+}
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.input-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.input-group input {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    background: #090d12;
+
+    border: 1px solid var(--border);
+
+    border-radius: 5px;
+
+    color: var(--text);
+
+    font-size: 16px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--green);
+
+    box-shadow:
+        0 0 0 2px rgba(73, 224, 139, 0.1);
+}
+
+.input-group input::placeholder {
+    color: #4e5965;
+}
+
+/* =========================================================
+   КНОПКИ
+   ========================================================= */
+
+.menu-button {
+    width: 100%;
+
+    padding: 15px;
+
+    border-radius: 5px;
+
+    border: 1px solid var(--border);
+
+    background: var(--panel-light);
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.1s;
+}
+
+.menu-button:hover {
+    background: #202a36;
+
+    border-color: #3a4654;
+}
+
+.menu-
+
+
+button:active {
+    transform: translateY(1px);
+}
+
+.menu-button.primary {
+    background: var(--green-dark);
+
+    border-color: var(--green);
+
+    color: white;
+}
+
+.menu-button.primary:hover {
+    background: #2aab68;
+
+    box-shadow:
+        0 0 15px rgba(73, 224, 139, 0.2);
+}
+
+/* =========================================================
+   РАЗДЕЛИТЕЛЬ
+   ========================================================= */
+
+.separator {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 25px 0;
+
+    color: #4e5965;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+
+    height: 1px;
+
+    flex: 1;
+
+    background: var(--border);
+}
+
+/* =========================================================
+   СООБЩЕНИЕ
+   ========================================================= */
+
+.menu-message {
+    min-height: 20px;
+
+    margin-top: 18px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+.menu-message.error {
+    color: var(--red);
+}
+
+.menu-message.success {
+    color: var(--green);
+}
+
+/* =========================================================
+   ИНФОРМАЦИЯ О РОЛЯХ
+   ========================================================= */
+
+.game-info {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+.info-card {
+    display: flex;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 7px;
+}
+
+.info-icon {
+    font-size: 30px;
+
+    min-width: 35px;
+
+    text-align: center;
+}
+
+.info-card h2 {
+    font-size: 15px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+}
+
+.info-card p {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.virus-info {
+    border-left: 3px solid var(--red);
+}
+
+.virus-info h2 {
+    color: var(--red);
+}
+
+.antivirus-info {
+    border-left: 3px solid var(--blue);
+}
+
+.antivirus-info h2 {
+    color: var(--blue);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #46515d;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   АДАПТИВ
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .menu-page {
+        padding: 25px 15px;
+    }
+
+    .error-code {
+        font-size: 75px;
+    }
+
+    .logo-section h1 {
+        font-size: 23px;
+
+        letter-spacing: 4px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+
+        letter-spacing: 2px;
+    }
+
+    .menu-panel {
+        padding: 22px;
+    }
+
+    .game-info {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+
+        gap: 8px;
+
+        text-align: center;
+    }
+}
