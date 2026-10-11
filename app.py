@@ -1,13 +1,36 @@
-from flask import Flask, render_template, request
+from flask import (
+    Flask,
+    render_template,
+    request,
+    session,
+    jsonify,
+    redirect,
+    url_for,
+)
 from flask_socketio import SocketIO, join_room
+from werkzeug.security import generate_password_hash, check_password_hash
+
+import os
+import re
 import random
 import string
 import time
 import threading
 import uuid
+import sqlite3
+
+
+# ==========================================
+# НАСТРОЙКА ПРИЛОЖЕНИЯ
+# ==========================================
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "404-cure-not-found"
+app.config["SECRET_KEY"] = os.environ.get(
+    "FLASK_SECRET_KEY",
+    "dev-only-change-this-secret-key",
+)
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 socketio = SocketIO(
     app,
@@ -18,6 +41,190 @@ socketio = SocketIO(
 rooms = {}
 PREPARATION_TIME = 120
 MAX_PLAYERS = 2
+
+DATABASE_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "users.db",
+)
+
+
+# ==========================================
+# БАЗА ДАННЫХ И АККАУНТЫ
+# ==========================================
+
+def get_db():
+    connection = sqlite3.connect(DATABASE_PATH)
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
+def init_db():
+    with get_db() as db:
+        db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT NOT NULL,
+                username_key TEXT NOT NULL UNIQUE,
+                password_hash TEXT NOT NULL,
+                rating INTEGER NOT NULL DEFAULT 1000,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
+
+
+def valid_username(username):
+    return bool(
+        re.fullmatch(r"[\w.-]{3,20}", username, flags=re.UNICODE)
+    )
+
+
+def valid_password(password):
+    return isinstance(password, str) and 8 <= len(password) <= 128
+
+
+def api_error(message, status=400):
+    return jsonify({"success": False, "message": message}), status
+
+
+init_db()
+
+
+# ==========================================
+# СТРАНИЦЫ
+# ==========================================
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+
+@app.route("/auth")
+def auth():
+    if session.get("user_id"):
+        return redirect(url_for("menu"))
+
+    return render_template("auth.html")
+
+
+@app.route("/menu")
+def menu():
+    if not session.get("user_id"):
+        return redirect(url_for("auth"))
+
+    return render_template(
+        "menu.html",
+        username=session.get("username", "Operator"),
+    )
+
+
+@app.route("/game")
+def game():
+    if not session.get("user_id"):
+        return redirect(url_for("auth"))
+
+    return render_template("game.html")
+
+
+# ==========================================
+# API АВТОРИЗАЦИИ
+# ==========================================
+
+@app.route("/api/register", methods=["POST"])
+def api_register():
+    data = request.get_json(silent=True) or {}
+
+    username = (data.get("username") or "").strip()
+    password = data.get("password") or ""
+    password_confirm = data.get("password_confirm") or ""
+
+    if not valid_username(username):
+        return api_error(
+            "Логин должен содержать от 3 до 20 символов: "
+            "буквы, цифры, точку, дефис или подчёркивание."
+        )
+
+    if not valid_password(password):
+        return api_error("Пароль должен содержать от 8 до 128 символов.")
+
+    if password != password_confirm:
+        return api_error("Пароли не совпадают.")
+
+    username_key = username.casefold()
+    password_hash = generate_password_hash(password)
+
+    try:
+        with get_db() as db:
+            cursor = db.execute(
+                """
+                INSERT INTO users (username, username_key, password_hash)
+                VALUES (?, ?, ?)
+                """,
+                (username, username_key, password_hash),
+            )
+            user_id = cursor.lastrowid
+
+    except sqlite3.IntegrityError:
+        return api_error("Этот логин уже занят.")
+
+    session.clear()
+    session["user_id"] = user_id
+    session["username"] = username
+
+    return jsonify({
+        "success": True,
+        "message": "Аккаунт создан.",
+        "username": username,
+        "redirect": url_for("menu"),
+    })
+
+
+@app.route("/api/login", methods=["POST"])
+def api_login():
+    data = request.get_json(silent=True) or {}
+
+    username = (data.get("username") or "").strip()
+    password = data.get("password") or ""
+
+    if not username or not password:
+        return api_error("Введи логин и пароль.")
+
+    with get_db() as db:
+        user = db.execute(
+            """
+            SELECT id, username, password_hash
+            FROM users
+            WHERE username_key = ?
+            """,
+            (username.casefold(),),
+        ).fetchone()
+
+    if user is None or not check_password_hash(
+        user["password_hash"], password
+    ):
+        return api_error("Неверный логин или пароль.", 401)
+
+    session.clear()
+    session["user_id"] = user["id"]
+    session["username"] = user["username"]
+
+    return jsonify({
+        "success": True,
+        "message": "Вход выполнен.",
+        "username": user["username"],
+        "redirect": url_for("menu"),
+    })
+
+
+@app.route("/api/logout", methods=["POST"])
+def api_logout():
+    session.clear()
+
+    return jsonify({
+        "success": True,
+        "redirect": url_for("auth"),
+    })
 
 
 # ==========================================
@@ -145,20 +352,6 @@ def require_player(room, roles=None, phases=None):
         return None
 
     return player
-
-
-# ==========================================
-# СТРАНИЦЫ
-# ==========================================
-
-@app.route("/")
-def index():
-    return render_template("index.html")
-
-
-@app.route("/game")
-def game():
-    return render_template("game.html")
 
 
 # ==========================================
@@ -296,6 +489,7 @@ def rejoin_room_event(data):
     name = (data.get("name") or "").strip()[:20]
     player_id = (data.get("player_id") or "").strip()
     room = get_room(code)
+
     print("=== REJOIN DEBUG ===")
     print("Получен код:", repr(code))
     print("Комнаты на сервере:", list(rooms.keys()))
@@ -869,7 +1063,6 @@ def phase_timer():
                 broadcast(code)
 
 
-    
 # ==========================================
 # ОТКЛЮЧЕНИЕ ИГРОКА
 # ==========================================
@@ -891,7 +1084,6 @@ def disconnected():
                 )
 
                 broadcast(code)
-                return
 
 
 # ==========================================
@@ -899,19 +1091,19 @@ def disconnected():
 # ==========================================
 
 if __name__ == "__main__":
-    print("===================================")
-    print("  404: CURE NOT FOUND")
-    print("  http://127.0.0.1:5000")
-    print("===================================")
-
-    threading.Thread(
+    timer_thread = threading.Thread(
         target=phase_timer,
         daemon=True,
-    ).start()
+    )
+    timer_thread.start()
+
+    print("404: CURE NOT FOUND запущен.")
+    print("Локальный адрес: http://127.0.0.1:5000")
 
     socketio.run(
         app,
         host="0.0.0.0",
         port=5000,
-        debug=False,
+        debug=True,
+        use_reloader=False,
     )
