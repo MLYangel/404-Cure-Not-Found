@@ -1,180 +1,62 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>404: Cure Not Found</title>
+    <meta name="theme-color" content="#08080d">
+    <title>404: CURE NOT FOUND</title>
 
     <link
         rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}"
+        href="{{ url_for('static', filename='css/start.css') }}"
     >
 </head>
 
-<body class="menu-page">
+<body class="start-page">
 
-    <main class="menu-container">
+    <main class="start-screen">
 
-        <!-- ЛОГОТИП -->
-        <section class="logo-section">
-
-            <div class="error-code">
-                404
-            </div>
-
-            <h1>
-                CURE NOT FOUND
-            </h1>
-
-            <p class="subtitle">
-                MULTIPLAYER SYSTEM INFILTRATION
-            </p>
-
-        </section>
-
-        <!-- ГЛАВНОЕ МЕНЮ -->
-        <section class="menu-panel">
-
-            <div class="input-group">
-
-                <label for="player-name">
-                    ИМЯ ОПЕРАТОРА
-                </label>
-
-                <input
-                    type="text"
-                    id="player-name"
-                    placeholder="Введите имя..."
-                    maxlength="20"
-                    autocomplete="off"
-                >
-
-            </div>
-
-            <!-- СОЗДАНИЕ КОМНАТЫ -->
-
-            <button
-                id="create-room"
-                class="menu-button primary"
+        <video
+            id="start-video"
+            class="start-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+        >
+            <source
+                src="{{ url_for('static', filename='videos/start-screen.mp4') }}"
+                type="video/mp4"
             >
-                СОЗДАТЬ КОМНАТУ
-            </button>
+        </video>
 
-            <div class="separator">
-                <span>ИЛИ</span>
-            </div>
+        <div class="video-overlay" aria-hidden="true"></div>
 
-            <!-- ПОДКЛЮЧЕНИЕ -->
+        <button
+            id="start-button"
+            class="start-button"
+            type="button"
+            aria-label="Начать игру"
+        >
+            <span class="button-glitch" aria-hidden="true">START</span>
+            <span class="button-label">START</span>
+        </button>
 
-            <div class="input-group">
-
-                <label for="room-code">
-                    КОД КОМНАТЫ
-                </label>
-
-                <input
-                    type="text"
-                    id="room-code"
-                    placeholder="ABCDE"
-                    maxlength="5"
-                    autocomplete="off"
-                >
-
-            </div>
-
-            <button
-                id="join-room"
-                class="menu-button"
-            >
-                ПОДКЛЮЧИТЬСЯ
-            </button>
-
-            <!-- СООБЩЕНИЯ -->
-
-            <div
-                id="menu-message"
-                class="menu-message"
-            ></div>
-
-        </section>
-
-        <!-- ИНФОРМАЦИЯ -->
-
-        <section class="game-info">
-
-            <div class="info-card virus-info">
-
-                <div class="info-icon">
-                    ☣
-                </div>
-
-                <div>
-                    <h2>VIRUS</h2>
-
-                    <p>
-                        Заражай систему,
-                        скрывай угрозы
-                        и мешай противнику.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="info-card antivirus-info">
-
-                <div class="info-icon">
-                    🛡
-                </div>
-
-                <div>
-                    <h2>ANTIVIRUS</h2>
-
-                    <p>
-                        Находи угрозы,
-                        анализируй процессы
-                        и очищай систему.
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- НИЖНЯЯ ИНФОРМАЦИЯ -->
-
-        <footer>
-
-            <span>
-                404: CURE NOT FOUND
-            </span>
-
-            <span>
-                v0.1 PROTOTYPE
-            </span>
-
-        </footer>
+        <div
+            id="transition-overlay"
+            class="transition-overlay"
+            aria-hidden="true"
+        ></div>
 
     </main>
 
-    <!-- ЛОГИКА МЕНЮ -->
-
     <script
-            src="https://cdn.socket.io/4.7.5/socket.io.min.js">
-
-    </script>
-
-    <script
-            src="{{ url_for('static', filename='js/menu.js') }}">
-    </script>
-
-    <script
-        src="{{ url_for('static', filename='js/menu.js') }}">
-    </script>
+        src="{{ url_for('static', filename='js/start.js') }}"
+        defer
+    ></script>
 
 </body>
 </html>

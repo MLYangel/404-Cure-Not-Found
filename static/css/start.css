@@ -1,0 +1,436 @@
+{
+--accent-violet: #a855ff;
+--accent-pink: #ff43d7;
+--accent-green: #c8ff50;
+--text: #f6f4fb;
+}
+
+{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html,
+body {
+width: 100%;
+height: 100%;
+overflow: hidden;
+background: #08080d;
+font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.start-page,
+.start-screen {
+position: relative;
+width: 100%;
+height: 100%;
+min-height: 100vh;
+min-height: 100dvh;
+overflow: hidden;
+}
+
+.start-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.video-overlay {
+position: absolute;
+inset: 0;
+z-index: 1;
+pointer-events: none;
+
+background:
+    linear-gradient(
+        180deg,
+        rgba(5, 5, 12, 0.05),
+        transparent 40%,
+        rgba(5, 5, 12, 0.16)
+    );
+
+}
+
+/* Тонкие линии поверх видео */
+
+.start-screen::before {
+content: "";
+position: absolute;
+inset: 0;
+z-index: 2;
+pointer-events: none;
+
+opacity: 0.12;
+
+background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(0, 0, 0, 0.35) 4px
+);
+
+}
+
+.start-button {
+    position: absolute;
+    left: 50%;
+    bottom: 17%;
+    transform: translate(-50%, 50%);
+
+    z-index: 20;
+    pointer-events: auto;
+
+    width: min(255px, 75vw);
+    min-height: 66px;
+    padding: 16px 26px;
+
+    border: 1px solid rgba(177, 181, 128, 0.65);
+    border-radius: 3px;
+
+    background: linear-gradient(
+        115deg,
+        #9ca77b,
+        #9b8cae,
+        #b99cae,
+        #a0a88a
+    );
+    background-size: 250% 250%;
+
+    color: #111015;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 7px;
+    text-indent: 7px;
+
+    cursor: pointer;
+    isolation: isolate;
+
+    box-shadow:
+        0 0 8px rgba(155, 140, 174, 0.12),
+        inset 0 0 12px rgba(255, 255, 255, 0.08);
+
+    animation: neon-flow 8s ease infinite;
+
+    transition:
+        box-shadow 180ms ease,
+        filter 180ms ease,
+        background 180ms ease;
+}
+
+.start-button::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 1px solid rgba(155, 140, 174, 0.45);
+    pointer-events: none;
+}
+
+.start-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.18) 50%,
+        transparent 70%
+    );
+    background-size: 220% 100%;
+    background-position: 130% center;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.start-button:hover {
+    filter: brightness(1.06);
+    box-shadow:
+        0 0 12px rgba(155, 140, 174, 0.25),
+        0 0 20px rgba(160, 168, 138, 0.12);
+}
+
+.start-button:hover::after {
+    background-position: -30% center;
+}
+
+.start-button:disabled {
+    cursor: default;
+}
+
+.button-label,
+.button-glitch {
+display: block;
+}
+
+.button-label {
+position: relative;
+z-index: 1;
+}
+
+.button-glitch {
+position: absolute;
+inset: 50% 0 auto;
+
+opacity: 0;
+pointer-events: none;
+color: #08080d;
+
+transform: translateY(-50%);
+
+}
+
+/* Затемнение при переходе */
+
+.transition-overlay {
+position: absolute;
+inset: 0;
+z-index: 10;
+
+background: #050509;
+opacity: 0;
+pointer-events: none;
+
+}
+
+/* Цветовые вспышки */
+
+.start-screen.is-transitioning::before {
+animation: scan-glitch 700ms steps(2, end) both;
+}
+
+.start-screen.is-transitioning .video-overlay {
+animation: overlay-glitch 550ms steps(2, end) both;
+}
+
+.start-screen.is-transitioning .start-video {
+animation: video-glitch 650ms steps(2, end) both;
+}
+
+.start-screen.is-transitioning .start-button {
+animation: button-break 550ms steps(2, end) both;
+pointer-events: none;
+}
+
+.start-screen.is-transitioning .button-glitch {
+animation: text-break 250ms steps(2, end) 2;
+}
+
+.start-screen.is-transitioning .transition-overlay {
+animation: fade-to-black 900ms ease-in forwards;
+}
+
+/* Анимации */
+
+@keyframes neon-flow {
+0% {
+background-position: 0% 50%;
+}
+
+50% {
+    background-position: 100% 50%;
+}
+
+100% {
+    background-position: 0% 50%;
+}
+
+}
+
+@keyframes scan-glitch {
+0% {
+opacity: 0.12;
+transform: translateX(0);
+}
+
+15% {
+    opacity: 0.8;
+    transform: translateX(-5px);
+}
+
+28% {
+    opacity: 0.2;
+    transform: translateX(7px);
+}
+
+42% {
+    opacity: 0.9;
+    transform: translateX(-2px);
+}
+
+60% {
+    opacity: 0.35;
+    transform: translateX(4px);
+}
+
+100% {
+    opacity: 0;
+    transform: translateX(0);
+}
+
+}
+
+@keyframes overlay-glitch {
+0%, 100% {
+filter: none;
+transform: translateX(0);
+}
+
+18% {
+    filter: hue-rotate(90deg) contrast(1.8);
+    transform: translateX(8px);
+}
+
+36% {
+    filter: hue-rotate(-70deg) invert(0.12);
+    transform: translateX(-9px);
+}
+
+52% {
+    filter: saturate(3) contrast(1.5);
+    transform: translateX(4px);
+}
+
+70% {
+    filter: hue-rotate(150deg);
+    transform: translateX(-3px);
+}
+
+}
+
+@keyframes video-glitch {
+0%, 100% {
+transform: translate(0, 0);
+filter: none;
+clip-path: inset(0);
+}
+
+15% {
+    transform: translate(-8px, 0);
+    filter: hue-rotate(80deg) contrast(1.4);
+    clip-path: inset(12% 0 70% 0);
+}
+
+25% {
+    transform: translate(7px, 0);
+    clip-path: inset(42% 0 38% 0);
+}
+
+40% {
+    transform: translate(-4px, 2px);
+    filter: invert(0.12) saturate(2);
+    clip-path: inset(70% 0 12% 0);
+}
+
+55% {
+    transform: translate(5px, 0);
+    filter: hue-rotate(-60deg);
+    clip-path: inset(25% 0 58% 0);
+}
+
+72% {
+    transform: translate(-3px, 0);
+    filter: contrast(1.8);
+    clip-path: inset(55% 0 22% 0);
+}
+
+88% {
+    transform: translate(2px, 0);
+    clip-path: inset(0);
+}
+
+}
+
+@keyframes button-break {
+0% {
+opacity: 1;
+transform: translate(-50%, 50%) skewX(0);
+filter: none;
+}
+
+15% {
+    opacity: 1;
+    transform: translate(calc(-50% - 9px), 50%) skewX(-12deg);
+    filter: hue-rotate(70deg);
+}
+
+30% {
+    opacity: 0.9;
+    transform: translate(calc(-50% + 12px), 50%) skewX(10deg);
+    filter: contrast(2);
+}
+
+45% {
+    opacity: 1;
+    transform: translate(calc(-50% - 4px), 50%);
+}
+
+65% {
+    opacity: 0.65;
+    transform: translate(calc(-50% + 5px), 50%) scaleX(1.08);
+}
+
+100% {
+    opacity: 0;
+    transform: translate(-50%, 50%) scaleX(0.75);
+    filter: brightness(2);
+}
+
+}
+
+@keyframes text-break {
+0% {
+opacity: 1;
+transform: translate(-5px, -50%);
+clip-path: inset(0 0 50% 0);
+}
+
+50% {
+    opacity: 1;
+    transform: translate(6px, -50%);
+    clip-path: inset(45% 0 0 0);
+}
+
+100% {
+    opacity: 0;
+    transform: translate(0, -50%);
+}
+
+}
+
+@keyframes fade-to-black {
+0% {
+opacity: 0;
+}
+
+65% {
+    opacity: 0.45;
+}
+
+100% {
+    opacity: 1;
+}
+
+}
+
+@media (max-width: 600px) {
+    .start-button {
+        width: min(230px, 78vw);
+        min-height: 60px;
+        font-size: 17px;
+        letter-spacing: 5px;
+        text-indent: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+.start-button {
+animation: none;
+transition: none;
+}
+}
