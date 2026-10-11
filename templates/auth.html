@@ -2,9 +2,86 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#dce0eb">
+    <title>DENIAL OS — Access</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
 </head>
-<body>
+<body class="mode-register">
+    <main class="auth-screen" id="auth-screen">
+        <video class="auth-background" autoplay muted loop playsinline aria-hidden="true">
+            <source src="{{ url_for('static', filename='videos/auth-screen/auth-screen.mp4') }}" type="video/mp4">
+        </video>
+        <div class="background-wash" aria-hidden="true"></div>
 
+        <!-- The frame and its glitching title are already part of the video.
+             These controls sit over that area; no second frame is drawn. -->
+        <section class="auth-ui" aria-label="Account access">
+            <div class="auth-heading" role="tablist" aria-label="Choose access mode">
+                <button class="mode-tab active" id="register-tab" type="button" role="tab"
+                        aria-selected="true" aria-controls="auth-form" data-mode="register">REGISTER</button>
+                <span class="tab-divider" aria-hidden="true">/</span>
+                <button class="mode-tab" id="login-tab" type="button" role="tab"
+                        aria-selected="false" aria-controls="auth-form" data-mode="login">LOG IN</button>
+            </div>
+
+            <form class="auth-form" id="auth-form" novalidate>
+                <div class="fields" id="fields">
+                    <label class="field" for="username">
+                        <span class="field-label">USERNAME</span>
+                        <input id="username" name="username" type="text" minlength="3" maxlength="20"
+                               autocomplete="username" autocapitalize="none" spellcheck="false"
+                               placeholder="Enter username" required>
+                    </label>
+
+                    <label class="field" for="password">
+                        <span class="field-label">PASSWORD</span>
+                        <input id="password" name="password" type="password" minlength="8" maxlength="128"
+                               autocomplete="new-password" placeholder="Enter password" required>
+                    </label>
+
+                    <label class="field confirm-field" id="confirm-field" for="password-confirm">
+                        <span class="field-label">CONFIRM PASSWORD</span>
+                        <input id="password-confirm" name="password_confirm" type="password"
+                               autocomplete="new-password" placeholder="Repeat password" required>
+                    </label>
+                </div>
+
+                <div class="form-options">
+                    <button class="text-button forgot-button" id="forgot-password" type="button" hidden>
+                        FORGOT PASSWORD?
+                    </button>
+                    <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                </div>
+
+                <button class="continue-button" id="submit-button" type="submit">
+                    <span id="submit-label">CONTINUE</span>
+                    <span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+            </form>
+        </section>
+
+        <div class="recovery-overlay" id="recovery-overlay" hidden>
+            <section class="error-window" role="dialog" aria-modal="true"
+                     aria-labelledby="recovery-title" aria-describedby="recovery-description">
+                <header class="error-titlebar">
+                    <span>DENIAL OS — ACCOUNT RECOVERY</span>
+                    <button type="button" class="window-close" id="close-recovery" aria-label="Close">×</button>
+                </header>
+                <div class="error-content">
+                    <div class="error-symbol" aria-hidden="true">!</div>
+                    <div class="error-copy">
+                        <h2 id="recovery-title">Unable to recover account</h2>
+                        <p id="recovery-description">No recovery email is linked to this account. Password recovery is currently unavailable.</p>
+                        <p>We apologize for the inconvenience. Please create a new account to continue.</p>
+                    </div>
+                </div>
+                <div class="error-actions">
+                    <button type="button" id="recovery-ok">OK</button>
+                </div>
+            </section>
+        </div>
+    </main>
 </body>
 </html>
