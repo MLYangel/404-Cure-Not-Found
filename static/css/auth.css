@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+    --accent: #8c66e8;
+    --accent-rgb: 140, 102, 232;
+    --signal: #b4e943;
+    --ink: #171626;
+    --field-bg: rgba(247, 248, 252, .48);
+    --field-border: rgba(98, 91, 132, .42);
+    --field-text: #171626;
+    --muted: #56556a;
+    --frame-left: 16.8%;
+    --frame-top: 30.5%;
+    --frame-width: 66.4%;
+    --frame-height: 57.2%;
+    --heading-left: 29%;
+    --heading-top: 12.9%;
+    --heading-width: 42%;
+    --heading-height: 12.4%;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+body { overflow: hidden; background: #dce0eb; color: var(--ink); font-family: 'Rajdhani', 'Arial Narrow', sans-serif; }
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+.auth-screen { position: relative; width: 100vw; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; }
+.auth-background, .background-wash { position: absolute; inset: 0; width: 100%; height: 100%; }
+.auth-background { z-index: -3; object-fit: cover; object-position: center; }
+.background-wash { z-index: -2; pointer-events: none; background: linear-gradient(115deg, rgba(247,249,255,.12), rgba(232,233,245,.05) 45%, rgba(22,17,44,.04)); transition: background .35s ease; }
+
+/* Position the controls against the existing frame in auth-screen.mp4. */
+.auth-ui { position: absolute; left: var(--frame-left); top: var(--frame-top); width: var(--frame-width); height: var(--frame-height); }
+.auth-heading { position: absolute; left: calc((var(--heading-left) - var(--frame-left)) / var(--frame-width) * 100%); top: calc((var(--heading-top) - var(--frame-top)) / var(--frame-height) * 100%); width: calc(var(--heading-width) / var(--frame-width) * 100%); height: clamp(54px, 10.5vh, 92px); display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.4vw, 24px); padding: 0 12px; }
+.mode-tab { position: relative; padding: 8px 4px; border: 0; background: transparent; color: rgba(28, 24, 45, .55); cursor: pointer; font-size: clamp(16px, 1.9vw, 30px); font-weight: 700; letter-spacing: .055em; white-space: nowrap; text-shadow: 1px 0 rgba(150, 64, 255, .35), -1px 0 rgba(60, 220, 235, .25); transition: color .18s, transform .18s, text-shadow .18s; }
+.mode-tab:hover { transform: translateY(-2px); color: #242035; }
+.mode-tab.active { color: #171626; text-shadow: 1px 0 rgba(150, 64, 255, .7), -1px 0 rgba(60, 220, 235, .45); }
+.mode-tab.active::after { content: ''; position: absolute; left: 5%; right: 5%; bottom: 2px; height: 2px; background: var(--accent); box-shadow: 0 0 9px rgba(var(--accent-rgb), .55); }
+.tab-divider { color: rgba(104, 89, 143, .6); font-size: clamp(16px, 1.5vw, 24px); }
+
+.auth-form { position: absolute; inset: 0; }
+.fields { position: absolute; left: 7%; right: 7%; top: 7.5%; bottom: 24%; display: flex; flex-direction: column; justify-content: center; gap: clamp(11px, 2.1vh, 22px); }
+.field { display: flex; flex-direction: column; gap: 3px; width: 100%; min-height: 0; }
+.field-label { color: var(--muted); font-family: 'Share Tech Mono', monospace; font-size: clamp(10px, .9vw, 14px); letter-spacing: .15em; }
+.field input { width: 100%; height: clamp(38px, 5.5vh, 54px); padding: 0 clamp(12px, 1.4vw, 22px); border: 1px solid var(--field-border); border-left: 3px solid var(--accent); border-radius: 1px; outline: none; background: var(--field-bg); color: var(--field-text); font-size: clamp(14px, 1.2vw, 18px); letter-spacing: .035em; box-shadow: inset 0 0 14px rgba(255,255,255,.2), 0 2px 12px rgba(46,37,77,.04); transition: border-color .18s, background .18s, box-shadow .18s; }
+.field input::placeholder { color: rgba(50, 47, 70, .48); }
+.field input:focus { border-color: var(--accent); background: rgba(255,255,255,.72); box-shadow: 0 0 0 2px rgba(var(--accent-rgb), .12), 0 0 16px rgba(var(--accent-rgb), .13); }
+.field input[aria-invalid="true"] { border-color: #d34566; }
+
+.form-options { position: absolute; left: 7%; right: 7%; bottom: 18%; min-height: 25px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.text-button { border: 0; padding: 5px 0; background: transparent; color: var(--ink); cursor: pointer; font-size: clamp(11px, 1vw, 15px); font-weight: 700; letter-spacing: .07em; text-decoration: underline; text-underline-offset: 3px; }
+.text-button:hover { color: var(--accent); }
+.form-message { margin: 0; color: #9e2442; font-family: 'Share Tech Mono', monospace; font-size: clamp(10px, .9vw, 13px); text-align: right; }
+.form-message.success { color: #376b16; }
+
+.continue-button { position: absolute; left: 7%; right: 7%; bottom: 3.8%; width: 86%; height: clamp(44px, 7.2vh, 66px); display: flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid rgba(var(--accent-rgb), .9); background: rgba(248, 247, 253, .72); color: var(--ink); cursor: pointer; font-size: clamp(16px, 1.4vw, 22px); font-weight: 700; letter-spacing: .18em; box-shadow: 0 0 18px rgba(var(--accent-rgb), .13), inset 0 0 14px rgba(255,255,255,.35); transition: background .18s, color .18s, box-shadow .18s, transform .18s; }
+.continue-button:hover { background: var(--accent); color: #fff; box-shadow: 0 0 24px rgba(var(--accent-rgb), .36); }
+.continue-button:active { transform: scale(.99); }
+.continue-button:disabled { opacity: .65; cursor: wait; }
+.button-arrow { position: absolute; right: 18px; font-size: 1.2em; }
+
+/* Login uses a darker, less saturated palette; the video itself stays untouched. */
+body.mode-login { --accent: #665d85; --accent-rgb: 102, 93, 133; --signal: #9a9b72; --field-bg: rgba(218, 218, 229, .39); --field-border: rgba(75, 70, 96, .5); --muted: #49475c; }
+body.mode-login .background-wash { background: linear-gradient(115deg, rgba(30,26,48,.12), rgba(59,52,79,.12) 48%, rgba(18,15,31,.18)); }
+body.mode-login .continue-button { background: rgba(224, 222, 235, .62); }
+body.mode-login .continue-button:hover { background: var(--accent); color: #fff; }
+
+/* Short glitch when switching tabs; stronger one before leaving the page. */
+.auth-ui.mode-glitch { animation: mode-glitch .32s steps(2, end); }
+.auth-screen.submit-glitch::after { content: ''; position: absolute; z-index: 5; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(129, 91, 233, .26) 6px 7px, transparent 8px 11px); animation: submit-glitch .72s steps(2, end) forwards; }
+.auth-screen.submit-glitch .auth-ui { animation: submit-ui-glitch .72s steps(2, end) forwards; }
+@keyframes mode-glitch { 0% { transform: translateX(0); filter: none; } 20% { transform: translateX(-4px); filter: hue-rotate(35deg); } 42% { transform: translateX(3px); clip-path: inset(12% 0 60% 0); } 65% { transform: translateX(-2px); clip-path: inset(55% 0 18% 0); } 100% { transform: translateX(0); filter: none; clip-path: none; } }
+@keyframes submit-glitch { 0% { opacity: 0; transform: translateX(0); } 14% { opacity: .8; transform: translateX(7px); } 27% { opacity: .3; transform: translateX(-9px); } 43% { opacity: .9; transform: translateX(3px); } 60% { opacity: .65; transform: translateX(-4px); } 100% { opacity: 0; transform: translateX(0); } }
+@keyframes submit-ui-glitch { 0% { transform: translateX(0); filter: none; } 15% { transform: translateX(-8px); filter: hue-rotate(65deg) contrast(1.6); } 28% { transform: translateX(7px) skewX(1deg); } 42% { transform: translateX(-3px); clip-path: inset(20% 0 55% 0); } 57% { transform: translateX(5px); clip-path: inset(62% 0 12% 0); } 76% { transform: translateX(-2px); filter: contrast(1.4); clip-path: none; } 100% { transform: translateX(0); filter: none; clip-path: none; } }
+
+.recovery-overlay { position: absolute; z-index: 10; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(13, 12, 25, .32); backdrop-filter: blur(2px); }
+.error-window { width: min(470px, 92vw); border: 1px solid #aaa6bf; background: #e9e8f0; color: #252236; box-shadow: 0 18px 60px rgba(13, 9, 32, .32); font-family: Arial, sans-serif; }
+.error-titlebar { display: flex; align-items: center; justify-content: space-between; min-height: 35px; padding: 5px 8px 5px 12px; background: linear-gradient(90deg, #40385f, #7565a4); color: white; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.window-close { width: 24px; height: 23px; border: 1px solid rgba(255,255,255,.6); background: rgba(255,255,255,.12); color: white; cursor: pointer; font-size: 18px; line-height: 1; }
+.error-content { display: flex; align-items: flex-start; gap: 15px; padding: 22px 20px 12px; }
+.error-symbol { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border: 2px solid #8d3550; border-radius: 50%; color: #8d3550; font-size: 22px; font-weight: 700; }
+.error-copy h2 { margin: 0 0 10px; font-size: 15px; }
+.error-copy p { margin: 0 0 9px; font-size: 13px; line-height: 1.45; }
+.error-actions { display: flex; justify-content: flex-end; padding: 0 20px 18px; }
+.error-actions button { min-width: 82px; padding: 7px 18px; border: 1px solid #817b9b; background: #f7f6fb; color: #252236; cursor: pointer; }
+.error-actions button:hover { background: white; border-color: #65578e; }
+
+@media (max-width: 700px) {
+    :root { --frame-left: 7%; --frame-top: 28%; --frame-width: 86%; --frame-height: 58%; --heading-left: 20%; --heading-top: 10%; --heading-width: 60%; --heading-height: 12%; }
+    .auth-screen { min-height: 520px; }
+    .auth-heading { gap: 7px; }
+    .mode-tab { font-size: clamp(13px, 3.2vw, 20px); }
+    .fields { left: 6%; right: 6%; top: 8%; bottom: 23%; gap: clamp(9px, 1.7vh, 16px); }
+    .field input { height: clamp(38px, 5.5vh, 48px); }
+    .form-options { left: 6%; right: 6%; bottom: 17%; }
+    .continue-button { left: 6%; width: 88%; right: 6%; bottom: 3%; }
+    .button-arrow { right: 10px; }
+}
+@media (max-height: 650px) and (min-width: 701px) {
+    :root { --frame-top: 29%; --frame-height: 60%; --heading-top: 12%; }
+    .fields { gap: 8px; top: 5%; bottom: 23%; }
+    .field input { height: 34px; }
+    .continue-button { height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
