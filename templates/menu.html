@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DENIAL OS — 404: CURE NOT FOUND</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+</head>
+<body class="menu-page">
+
+    <!-- Фоновое видео на весь экран -->
+    <div class="menu-background">
+        <video id="bg-video" class="menu-background-video" autoplay muted loop playsinline preload="auto">
+            <source src="{{ url_for('static', filename='videos/menu-screen1.mp4') }}" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Основной интерфейс: только кнопки слева -->
+    <main class="menu-shell">
+        <aside class="sidebar">
+            <div class="user-welcome">
+                <span class="lang-welcome">Welcome,</span> <br> <span class="username">{{ username }}</span>
+            </div>
+
+            <nav class="navigation">
+                <button class="nav-button" type="button" data-section="game">
+                    <span class="lang-start">START GAME</span>
+                </button>
+                <button class="nav-button modal-trigger" type="button" data-modal="modal-profile">
+                    <span class="lang-profile">PROFILE</span>
+                </button>
+                <button class="nav-button modal-trigger" type="button" data-modal="modal-settings">
+                    <span class="lang-settings">SETTINGS</span>
+                </button>
+                <button class="nav-button modal-trigger" type="button" data-modal="modal-achievements">
+                    <span class="lang-achievements">ACHIEVEMENTS</span>
+                </button>
+                <button class="nav-button modal-trigger" type="button" data-modal="modal-extras">
+                    <span class="lang-extras">EXTRAS</span>
+                </button>
+            </nav>
+        </aside>
+    </main>
+
+    <!-- СИСТЕМНЫЕ ОКНА -->
+
+    <!-- Настройки -->
+    <div class="modal-overlay" id="modal-settings" hidden>
+        <div class="modal-window fullscreen-gray">
+            <div class="modal-content settings-content">
+                <h2 class="lang-settings-title settings-title">SETTINGS</h2>
+
+                <div class="settings-layout">
+                    <div class="settings-tabs">
+                        <button class="tab-btn active" data-tab="general"><span class="lang-tab-general">GENERAL</span></button>
+                        <button class="tab-btn" data-tab="audio"><span class="lang-tab-audio">AUDIO</span></button>
+                        <button class="tab-btn" data-tab="graphics"><span class="lang-tab-graphics">GRAPHICS</span></button>
+                    </div>
+
+                    <div class="settings-panels">
+                        <div class="settings-panel active" id="tab-general">
+                            <div class="setting-row">
+                                <span class="setting-label lang-label-language">LANGUAGE</span>
+                                <div class="setting-control toggle-control">
+                                    <button type="button" class="arrow-btn" id="lang-prev">◀</button>
+                                    <span class="setting-value" id="lang-display">ENGLISH</span>
+                                    <button type="button" class="arrow-btn" id="lang-next">▶</button>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <span class="setting-label lang-label-theme">THEME</span>
+                                <div class="setting-control toggle-control">
+                                    <button type="button" class="arrow-btn" id="theme-prev">◀</button>
+                                    <span class="setting-value" id="theme-display">LIGHT</span>
+                                    <button type="button" class="arrow-btn" id="theme-next">▶</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-panel" id="tab-audio">
+                            <div class="setting-row">
+                                <span class="setting-label lang-label-master-vol">MASTER VOLUME</span>
+                                <div class="setting-control slider-control">
+                                    <input type="range" id="vol-master" min="0" max="100" value="100">
+                                    <span class="slider-val" id="val-master">100%</span>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <span class="setting-label lang-label-music-vol">MUSIC</span>
+                                <div class="setting-control slider-control">
+                                    <input type="range" id="vol-music" min="0" max="100" value="80">
+                                    <span class="slider-val" id="val-music">80%</span>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <span class="setting-label lang-label-sfx-vol">UI EFFECTS</span>
+                                <div class="setting-control slider-control">
+                                    <input type="range" id="vol-sfx" min="0" max="100" value="100">
+                                    <span class="slider-val" id="val-sfx">100%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-panel" id="tab-graphics">
+                            <div class="setting-row">
+                                <span class="setting-label lang-label-vfx">VFX INTENSITY</span>
+                                <div class="setting-control toggle-control">
+                                    <button type="button" class="arrow-btn">◀</button>
+                                    <span class="setting-value">HIGH</span>
+                                    <button type="button" class="arrow-btn">▶</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-footer">
+                    <button class="nav-button apply-btn" type="button" id="btn-apply-settings">
+                        <span class="lang-apply">APPLY CHANGES</span>
+                    </button>
+
+                    <div class="secondary-actions">
+                        <button class="text-btn" type="button" id="btn-reset-settings">
+                            <span class="lang-reset">RESTORE DEFAULTS</span>
+                        </button>
+                        <span class="divider">|</span>
+
+                        <div class="logout-wrapper">
+                            <button class="text-btn modal-trigger" type="button" data-modal="modal-logout" style="color: #d34566; font-weight: bold;">
+                                <span class="lang-logout">LOG OUT</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Окно подтверждения выхода -->
+    <div class="modal-overlay" id="modal-logout" hidden>
+        <div class="modal-window" style="width: 450px; min-height: auto;">
+            <header class="modal-header" style="background: rgba(211, 69, 102, 0.15); border-color: #d34566;">
+                <span class="lang-logout-title" style="color: #d34566;">SYSTEM LOGOUT</span>
+                <button class="close-modal-btn" data-close="modal-logout" style="color: #d34566;">×</button>
+            </header>
+            <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 30px;">
+                <span class="lang-sure" style="font-size: 1.8rem; font-weight: bold; margin-bottom: 30px; text-align: center;">ARE YOU SURE?</span>
+                <div style="display: flex; gap: 20px; width: 100%;">
+                    <button class="nav-button" type="button" id="btn-logout-yes" style="flex: 1; text-align: center; border-color: #d34566; color: #d34566; justify-content: center;">
+                        <span class="lang-yes">YES</span>
+                    </button>
+                    <button class="nav-button close-modal-btn" type="button" data-close="modal-logout" style="flex: 1; text-align: center; justify-content: center;">
+                        <span class="lang-no">NO</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Профиль -->
+    <div class="modal-overlay" id="modal-profile" hidden>
+        <div class="modal-window">
+            <header class="modal-header">
+                <span class="lang-profile-title">OPERATOR PROFILE</span>
+                <button class="close-modal-btn" data-close="modal-profile">×</button>
+            </header>
+            <div class="modal-content">
+                <div class="profile-layout">
+                    <!-- Шапка: аватар, ник и теги -->
+                    <div class="profile-header">
+                        <div class="avatar-frame">
+                            <div class="avatar-silhouette"></div>
+                        </div>
+                        <div class="profile-info">
+                            <h3 class="username" style="font-size: 2.5rem;">{{ username }}</h3>
+                            <div class="profile-tags">
+                                <span class="tag rarity-iridium lang-tag-creator">CREATOR</span>
+                                <span class="tag rarity-iridium lang-tag-tester">BETA TESTER</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Общая статистика -->
+                    <div class="profile-stats">
+                        <div class="stat-box">
+                            <h4 class="lang-stat-matches">MATCHES</h4>
+                            <p>1337</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4 class="lang-stat-winrate">WINRATE</h4>
+                            <p>99%</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4 class="lang-stat-rank">RANK</h4>
+                            <p>OVERLORD</p>
+                        </div>
+                    </div>
+
+                    <!-- Статистика ролей -->
+                    <div class="profile-roles">
+                        <div class="role-stat virus-stat">
+                            <h4 class="lang-stat-virus">VIRUS</h4>
+                            <p class="lang-stat-win">Win: 99%</p>
+                        </div>
+                        <div class="role-stat antivirus-stat">
+                            <h4 class="lang-stat-antivirus">ANTIVIRUS</h4>
+                            <p class="lang-stat-win">Win: 99%</p>
+                        </div>
+                    </div>
+
+                    <!-- Стенд достижений (Динамический контейнер) -->
+                    <div class="profile-showcase">
+                        <h4 class="lang-stat-showcase">ACHIEVEMENTS SHOWCASE</h4>
+                        <div class="showcase-slots" id="showcase-container">
+                            <!-- Слоты генерируются через JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Достижения -->
+    <div class="modal-overlay" id="modal-achievements" hidden>
+        <div class="modal-window">
+            <header class="modal-header">
+                <span class="lang-achievements-title">ACHIEVEMENTS</span>
+                <button class="close-modal-btn" data-close="modal-achievements">×</button>
+            </header>
+            <div class="modal-content">
+                <!-- Динамический список достижений -->
+                <div class="achievements-list" id="achievements-container">
+                    <!-- Достижения генерируются через JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Дополнительно -->
+    <div class="modal-overlay" id="modal-extras" hidden>
+        <div class="modal-window">
+            <header class="modal-header">
+                <span class="lang-extras-title">EXTRA MODULES</span>
+                <button class="close-modal-btn" data-close="modal-extras">×</button>
+            </header>
+            <div class="modal-content">
+                <p class="lang-extras-desc">Additional content unavailable.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/menu.js') }}" defer></script>
+</body>
+</html>
