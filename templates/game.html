@@ -3,223 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>404: Cure Not Found — Game</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Denial OS — Desktop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css', v=3) }}">
 </head>
-
-<body class="game-page">
-
-<main class="game-container">
-
-    <header class="game-header">
-        <div>
-            <div class="error-code small-code">404</div>
-            <h1>CURE NOT FOUND</h1>
+<body class="theme-cozy">
+    <!-- Верхняя компактная плашка фазы матча -->
+    <div id="match-hud" class="match-hud">
+        <div class="hud-left">
+            <span id="hud-role-badge" class="hud-badge">РОЛЬ</span>
+            <span id="hud-phase-label" class="hud-phase">ПОДГОТОВКА</span>
+            <span id="hud-timer" class="hud-timer">02:00</span>
         </div>
-
-        <div class="room-info">
-            <span>КОМНАТА</span>
-            <strong id="room-code">-----</strong>
+        <div class="hud-right">
+            <span id="hud-hint" class="hud-hint">Откройте «Этот компьютер» или папки и выберите файлы</span>
+            <button id="btn-finish-prep" class="hud-btn" type="button">Завершить подготовку →</button>
         </div>
+    </div>
 
-        <button id="leave-game" class="menu-button">
-            ВЫЙТИ
-        </button>
-    </header>
-
-    <section class="status-panel">
-        <div>
-            <span>СТАТУС СИСТЕМЫ</span>
-            <strong id="system-status">ОЖИДАНИЕ ИГРОКОВ</strong>
+    <!-- Оверлей ожидания для Антивируса на время 2-минутной подготовки Вируса -->
+    <div id="av-prep-lock" class="av-prep-lock hidden">
+        <div class="av-prep-card">
+            <div class="av-prep-tag">DENIAL GUARD // ОЖИДАНИЕ ИНИЦИАЛИЗАЦИИ</div>
+            <h2>ВИРУС ПРОНИКАЕТ В СИСТЕМУ</h2>
+            <p>Противник использует 2-минутную фазу подготовки, чтобы спрятать заражённые файлы в директориях компьютера.</p>
+            <div id="av-prep-countdown" class="av-prep-countdown">02:00</div>
+            <button id="btn-skip-bot-prep" class="os-btn" type="button">Ускорить подготовку бота (тест)</button>
         </div>
+    </div>
 
-        <div>
-            <span>ЗАРАЖЁННЫЕ ФАЙЛЫ</span>
-            <strong id="infected-count">0</strong>
-        </div>
+    <div id="desktop" class="desktop">
+        <!-- Сетка ярлыков -->
+        <div id="desktop-icons" class="desktop-icons"></div>
 
-        <div>
-            <span>ТВОИ ОЧКИ</span>
-            <strong id="player-points">0</strong>
-        </div>
+        <!-- Слой открытых окон -->
+        <div id="windows-layer" class="windows-layer"></div>
 
-        <div>
-            <span>ВРЕМЯ</span>
-            <strong id="game-timer">--:--</strong>
-        </div>
-    </section>
+        <!-- Всплывающее уведомление (тост) -->
+        <div id="os-toast" class="os-toast hidden"></div>
 
-    <section id="role-selection" class="menu-panel">
-        <h2>ВЫБОР СТОРОНЫ</h2>
-        <p>Выбери роль. Второй игрок должен выбрать противоположную.</p>
-
-        <div class="role-buttons">
-            <button id="choose-virus" class="menu-button virus-button">
-                ☣ VIRUS
-                <span>Заражай систему и мешай противнику.</span>
-            </button>
-
-            <button id="choose-antivirus" class="menu-button antivirus-button">
-                🛡 ANTIVIRUS
-                <span>Ищи угрозы и очищай компьютер.</span>
-            </button>
-        </div>
-
-        <p id="role-message" class="menu-message">
-            Ожидание выбора роли...
-        </p>
-    </section>
-
-    <section id="game-interface" class="game-layout" hidden>
-
-        <section class="computer-panel">
-            <div class="panel-heading">
-                <h2>МОЙ КОМПЬЮТЕР</h2>
-                <span id="computer-state">SYSTEM ONLINE</span>
-            </div>
-
-            <div class="system-toolbar">
-                <button id="scan-system" class="menu-button">
-                    СКАНИРОВАТЬ
-                </button>
-
-                <button id="open-task-manager" class="menu-button">
-                    ДИСПЕТЧЕР ЗАДАЧ
-                </button>
-
-                <button id="open-quarantine" class="menu-button">
-                    КАРАНТИН
-                </button>
-            </div>
-
-            <div class="file-list-header">
-                <span>ИМЯ ФАЙЛА</span>
-                <span>РАЗМЕР</span>
-                <span>СОСТОЯНИЕ</span>
-            </div>
-
-            <div id="file-list" class="file-list">
-                <p class="empty-message">
-                    Подключение к виртуальной системе...
-                </p>
-            </div>
-
-            <p id="game-message" class="menu-message"></p>
-        </section>
-
-        <aside class="action-panel">
-            <h2>ПАНЕЛЬ ДЕЙСТВИЙ</h2>
-
-            <div id="virus-actions" hidden>
-                <h3>ИНСТРУМЕНТЫ ВИРУСА</h3>
-
-                <button id="infect-file" class="menu-button">
-                    ЗАРАЗИТЬ ФАЙЛ
-                </button>
-
-                <button id="popup-attack" class="menu-button">
-                    ВСПЛЫВАЮЩИЕ ОКНА
-                </button>
-
-                <button id="jam-attack" class="menu-button">
-                    ПОМЕХИ СИСТЕМЕ
-                </button>
-
-                <button id="quarantine-attack" class="menu-button">
-                    АТАКОВАТЬ КАРАНТИН
-                </button>
-            </div>
-
-            <div id="antivirus-actions" hidden>
-                <h3>ИНСТРУМЕНТЫ АНТИВИРУСА</h3>
-
-                <button id="clean-file" class="menu-button">
-                    ОЧИСТИТЬ ФАЙЛ
-                </button>
-
-                <button id="quarantine-file" class="menu-button">
-                    ПОМЕСТИТЬ В КАРАНТИН
-                </button>
-
-                <button id="upgrade-scan" class="menu-button">
-                    УЛУЧШИТЬ СКАНИРОВАНИЕ
-                </button>
-
-                <button id="upgrade-clean" class="menu-button">
-                    УСКОРИТЬ ОЧИСТКУ
-                </button>
-            </div>
-
-            <div id="operation-panel" hidden>
-                <h3 id="operation-title">ОПЕРАЦИЯ</h3>
-                <p id="operation-description">Выполняется...</p>
-
-                <div class="progress-track">
-                    <div id="operation-progress" class="progress-fill"></div>
+        <!-- Меню «Пуск» -->
+        <div id="start-menu" class="start-menu hidden">
+            <div class="start-left">
+                <div class="start-header">Меню «Пуск» — Denial OS</div>
+                <div class="start-list" id="start-programs"></div>
+                <div class="start-search-box">
+                    <input type="text" id="start-search-input" placeholder="Найти программы и файлы...">
                 </div>
-
-                <button id="cancel-operation" class="menu-button">
-                    ОТМЕНИТЬ
-                </button>
             </div>
-
-            <div id="task-manager-panel" hidden>
-                <h3>ДИСПЕТЧЕР ЗАДАЧ</h3>
-
-                <p>ЗАГРУЗКА ПРОЦЕССОРА</p>
-                <strong id="cpu-load">0%</strong>
-
-                <p>ИСПОЛЬЗОВАНИЕ ПАМЯТИ</p>
-                <strong id="ram-load">0%</strong>
-
-                <div id="process-list"></div>
-
-                <button id="close-task-manager" class="menu-button">
-                    ЗАКРЫТЬ
-                </button>
+            <div class="start-right">
+                <div class="start-user">
+                    <div class="user-avatar">👤</div>
+                    <span id="start-username">Девушка-дизайнер</span>
+                </div>
+                <button class="start-link" data-open-app="explorer">Этот компьютер</button>
+                <button class="start-link" data-open-app="antivirus">Denial Guard</button>
+                <button class="start-link" data-open-app="taskmgr">Диспетчер задач</button>
+                <button class="start-link" data-open-app="settings">Параметры</button>
+                <button class="start-link" data-open-app="notes">Блокнот</button>
+                <div class="start-divider"></div>
+                <button class="start-link" id="btn-regen-pc">🔄 Случайный ПК (тест)</button>
+                <button class="start-link start-exit" onclick="window.location.href='/modes'">⏻ Выйти в меню</button>
             </div>
+        </div>
+    </div>
 
-            <div id="quarantine-panel" hidden>
-                <h3>КАРАНТИН</h3>
-                <div id="quarantine-list"></div>
-
-                <button id="close-quarantine" class="menu-button">
-                    ЗАКРЫТЬ
-                </button>
-            </div>
-        </aside>
-
-    </section>
-
-    <section id="waiting-panel" class="menu-panel">
-        <h2>СОЕДИНЕНИЕ УСТАНОВЛЕНО</h2>
-        <p id="waiting-message">
-            Ожидаем второго игрока...
-        </p>
-        <div class="loading-indicator">CONNECTING...</div>
-    </section>
-
-    <section id="result-panel" class="menu-panel" hidden>
-        <h2 id="result-title">ИГРА ОКОНЧЕНА</h2>
-        <p id="result-message"></p>
-
-        <button id="return-menu" class="menu-button primary">
-            В ГЛАВНОЕ МЕНЮ
+    <!-- Панель задач -->
+    <footer class="taskbar">
+        <button id="start-btn" class="taskbar-start" title="Пуск">
+            <img id="tray-icon-start" src="/static/images/themes/cozy/start.png" alt="Пуск">
         </button>
-    </section>
 
-    <footer>
-        <span>404: CURE NOT FOUND</span>
-        <span>MULTIPLAYER PROTOTYPE</span>
+        <div class="taskbar-search">
+            <span>🔍</span>
+            <input type="text" id="taskbar-search-input" placeholder="Поиск файлов...">
+        </div>
+
+        <div class="taskbar-pinned">
+            <button class="pin-btn" data-open-app="explorer" title="Проводник">
+                <img id="pin-icon-folder" src="/static/images/themes/cozy/folder.png" alt="Проводник">
+            </button>
+            <button class="pin-btn" data-open-app="antivirus" title="Denial Guard (Антивирус)">
+                <img id="pin-icon-antivirus" src="/static/images/themes/cozy/antivirus.png" alt="Антивирус">
+            </button>
+            <button class="pin-btn" data-open-app="taskmgr" title="Диспетчер задач">
+                <img id="pin-icon-taskmgr" src="/static/images/themes/cozy/taskmgr.png" alt="Диспетчер задач">
+            </button>
+            <button class="pin-btn" data-open-app="settings" title="Параметры">
+                <img id="pin-icon-settings" src="/static/images/themes/cozy/settings.png" alt="Параметры">
+            </button>
+        </div>
+
+        <div id="taskbar-windows" class="taskbar-windows"></div>
+
+        <div class="taskbar-tray">
+            <div class="tray-pill tray-points" id="tray-points" title="Очки">★ 15</div>
+            <div class="tray-pill tray-cpu" id="tray-cpu" title="Нагрузка ЦП">ЦП: 10%</div>
+            <div class="tray-icons">
+                <img id="tray-icon-wifi" src="/static/images/themes/cozy/wifi.png" alt="Wi-Fi" title="Wi-Fi подключён">
+                <img id="tray-icon-volume" src="/static/images/themes/cozy/volume.png" alt="Звук" title="Звук">
+                <img id="tray-icon-battery" src="/static/images/themes/cozy/battery.png" alt="Батарея" title="Заряд: 86%">
+                <img id="tray-icon-notifications" src="/static/images/themes/cozy/notifications.png" alt="Уведомления" title="Уведомления">
+            </div>
+            <div class="tray-lang">РУС</div>
+            <div class="tray-clock">
+                <span id="tray-time">12:00</span>
+                <span id="tray-date">06.12.2026</span>
+            </div>
+        </div>
     </footer>
 
-</main>
-
-<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
-<script src="{{ url_for('static', filename='js/game.js') }}"></script>
-
+    <script src="{{ url_for('static', filename='js/game.js', v=3) }}"></script>
 </body>
 </html>
