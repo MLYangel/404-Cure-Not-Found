@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DENIAL OS — SELECT MODE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modes.css') }}">
+</head>
+<body class="modes-page">
+
+    <div class="scanlines"></div>
+
+    <main class="modes-shell">
+        <header class="modes-header">
+            <div class="sys-path">DENIAL OS // ROOT // <span id="path-tail">MODES</span></div>
+            <h1 id="modes-title" class="modes-title">SELECT PROTOCOL</h1>
+            <p id="modes-subtitle" class="modes-subtitle">Choose an execution directory to initialize the session.</p>
+        </header>
+
+        <section class="folders-grid">
+
+            <!-- ПАПКА 1: Миссии против бота (Активная) -->
+            <button type="button" class="folder-card folder-active" id="folder-bot">
+                <div class="folder-tab">DIR_01</div>
+                <div class="folder-body">
+                    <div class="folder-top">
+                        <div class="folder-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="10" rx="2"/>
+                                <circle cx="12" cy="5" r="2"/>
+                                <path d="M12 7v4"/>
+                                <line x1="8" y1="16" x2="8" y2="16"/>
+                                <line x1="16" y1="16" x2="16" y2="16"/>
+                            </svg>
+                        </div>
+                        <span class="folder-badge badge-ready" id="badge-bot">AVAILABLE</span>
+                    </div>
+                    <h2 class="folder-title" id="title-bot">MISSIONS // VS BOT</h2>
+                    <p class="folder-desc" id="desc-bot">
+                        Training protocol against system AI. Choose your side and learn the mechanics of Denial OS.
+                    </p>
+                    <div class="folder-footer">
+                        <span class="folder-meta" id="meta-bot">1 PLAYER // SOLO</span>
+                        <span class="folder-arrow">→</span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- ПАПКА 2: Онлайн режим (Открыта -> /room) -->
+            <button type="button" class="folder-card folder-active" id="folder-online">
+                <div class="folder-tab">DIR_02</div>
+                <div class="folder-body">
+                    <div class="folder-top">
+                        <div class="folder-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <span class="folder-badge badge-ready" id="badge-online">AVAILABLE</span>
+                    </div>
+                    <h2 class="folder-title" id="title-online">ONLINE MATCH</h2>
+                    <p class="folder-desc" id="desc-online">
+                        Create a private room or join via code. Face another operator in real-time asymmetric warfare.
+                    </p>
+                    <div class="folder-footer">
+                        <span class="folder-meta" id="meta-online">2 PLAYERS // PVP</span>
+                        <span class="folder-arrow">→</span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- ПАПКА 3: Хаос мод (В разработке) -->
+            <button type="button" class="folder-card folder-locked folder-chaos" id="folder-chaos">
+                <div class="folder-tab">DIR_66</div>
+                <div class="folder-body">
+                    <div class="folder-top">
+                        <div class="folder-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <span class="folder-badge badge-chaos" id="badge-chaos">IN DEVELOPMENT</span>
+                    </div>
+                    <h2 class="folder-title" id="title-chaos">CHAOS MODE</h2>
+                    <p class="folder-desc" id="desc-chaos">
+                        Corrupted kernel rules. Accelerated CPU overload, random system glitches, and unpredictable anomalies.
+                    </p>
+                    <div class="folder-footer">
+                        <span class="folder-meta" id="meta-chaos">UNSTABLE // ???</span>
+                        <span class="folder-lock-tag">LOCKED</span>
+                    </div>
+                </div>
+            </button>
+
+        </section>
+
+        <!-- Системное уведомление при клике на закрытую папку -->
+        <div id="status-toast" class="status-toast" aria-live="polite"></div>
+
+        <footer class="modes-footer">
+            <button type="button" class="back-btn" id="btn-back-menu">← BACK TO MENU</button>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/modes.js', v=2) }}" defer></script>
+</body>
+</html>
