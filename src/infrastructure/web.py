@@ -9,33 +9,33 @@ from src.infrastructure.database import get_db_connection
 # Создаем единый Blueprint для всех веб-запросов
 web_blueprint = Blueprint("web", __name__)
 
-# Хранилище активных комнат в памяти сервера
-ROOMS = {}
+# Временное хранилище активных комнат в памяти
+rooms = {}
 MAX_PLAYERS = 2
 
 
 def generate_room_code():
-    chars = string.ascii_uppercase + string.digits
     while True:
-        code = "".join(random.choices(chars, k=5))
-        if code not in ROOMS:
+        code = "".join(random.choices(string.ascii_uppercase + string.digits, k=5))
+        if code not in rooms:
             return code
 
 
 def serialize_room(room):
     return {
         "code": room["code"],
+        "host_id": room["host_id"],
+        "phase": room["phase"],
+        "max_players": MAX_PLAYERS,
         "players": [
             {
                 "user_id": p["user_id"],
                 "username": p["username"],
                 "is_host": p["user_id"] == room["host_id"],
+                "role": p["role"],
             }
             for p in room["players"]
         ],
-        "player_count": len(room["players"]),
-        "max_players": MAX_PLAYERS,
-        "ready": len(room["players"]) == MAX_PLAYERS,
     }
 
 
@@ -90,77 +90,115 @@ def game_page():
     return render_template("game.html")
 
 
-# --- API КОМНАТ (ДУО-ЛОББИ) ---
+# --- API КОМНАТ (ДУО-ЛОББИ И ВЫБОР РОЛИ) ---
 
-def create_error(message, status_code=400, code_key=None):
-    payload = {"success": False, "message": message}
-    if code_key:
-        payload["error_code"] = code_key
-    return jsonify(payload), status_code
+def create_error(message, status_code=400):
+    return jsonify({"success": False, "message": message}), status_code
 
 
 @web_blueprint.route("/api/rooms/create", methods=["POST"])
 def api_create_room():
     if "user_id" not in session:
-        return create_error("Unauthorized.", 401, "unauthorized")
+        return create_error("Unauthorized.", 401)
 
     user_id = session["user_id"]
     username = session.get("username", "Operator")
 
-    # Если игрок уже был в другой комнате — выходим из неё
-    for existing_code in list(ROOMS.keys()):
-        room = ROOMS[existing_code]
-        room["players"] = [p for p in room["players"] if p["user_id"] != user_id]
-        if not room["players"]:
-            del ROOMS[existing_code]
+    for existing_code in list(rooms.keys()):
+        existing_room = rooms[existing_code]
+        existing_room["players"] = [p for p in existing_room["players"] if p["user_id"] != user_id]
+        if not existing_room["players"]:
+            del rooms[existing_code]
 
     code = generate_room_code()
-    ROOMS[code] = {
+    rooms[code] = {
         "code": code,
         "host_id": user_id,
-        "players": [{"user_id": user_id, "username": username}],
+        "phase": "waiting",
+        "players": [
+            {"user_id": user_id, "username": username, "role": None}
+        ],
     }
 
-    return jsonify({"success": True, "room": serialize_room(ROOMS[code])})
+    return jsonify({"success": True, "room": serialize_room(rooms[code])})
 
 
 @web_blueprint.route("/api/rooms/join", methods=["POST"])
 def api_join_room():
     if "user_id" not in session:
-        return create_error("Unauthorized.", 401, "unauthorized")
+        return create_error("Unauthorized.", 401)
 
     data = request.get_json(silent=True) or {}
     code = (data.get("code") or "").strip().upper()
 
-    if len(code) != 5:
-        return create_error("Invalid room code.", 400, "invalid_code")
+    if not code:
+        return create_error("ROOM_CODE_REQUIRED", 400)
 
-    room = ROOMS.get(code)
+    room = rooms.get(code)
     if not room:
-        return create_error("Room not found.", 404, "not_found")
+        return create_error("ROOM_NOT_FOUND", 404)
 
     user_id = session["user_id"]
     username = session.get("username", "Operator")
 
-    # Если уже в этой комнате — просто возвращаем её состояние
     if any(p["user_id"] == user_id for p in room["players"]):
         return jsonify({"success": True, "room": serialize_room(room)})
 
     if len(room["players"]) >= MAX_PLAYERS:
-        return create_error("Room is full.", 409, "room_full")
+        return create_error("ROOM_FULL", 409)
 
-    room["players"].append({"user_id": user_id, "username": username})
+    room["players"].append({"user_id": user_id, "username": username, "role": None})
     return jsonify({"success": True, "room": serialize_room(room)})
 
 
 @web_blueprint.route("/api/rooms/<code>", methods=["GET"])
 def api_get_room(code):
     if "user_id" not in session:
-        return create_error("Unauthorized.", 401, "unauthorized")
+        return create_error("Unauthorized.", 401)
 
-    room = ROOMS.get(code.strip().upper())
+    room = rooms.get((code or "").strip().upper())
     if not room:
-        return create_error("Room not found.", 404, "not_found")
+        return create_error("ROOM_NOT_FOUND", 404)
+
+    return jsonify({
+        "success": True,
+        "current_user_id": session["user_id"],
+        "room": serialize_room(room),
+    })
+
+
+@web_blueprint.route("/api/rooms/<code>/role", methods=["POST"])
+def api_choose_role(code):
+    if "user_id" not in session:
+        return create_error("Unauthorized.", 401)
+
+    room = rooms.get((code or "").strip().upper())
+    if not room:
+        return create_error("ROOM_NOT_FOUND", 404)
+
+    data = request.get_json(silent=True) or {}
+    role = (data.get("role") or "").strip().lower()
+    if role not in ("antivirus", "virus"):
+        return create_error("INVALID_ROLE", 400)
+
+    user_id = session["user_id"]
+    player = next((p for p in room["players"] if p["user_id"] == user_id), None)
+    if not player:
+        return create_error("NOT_IN_ROOM", 403)
+
+    # Проверяем, не занял ли уже второй игрок эту сторону
+    taken_by_other = any(
+        p["user_id"] != user_id and p["role"] == role
+        for p in room["players"]
+    )
+    if taken_by_other:
+        return create_error("ROLE_TAKEN", 409)
+
+    player["role"] = role
+
+    # Если оба игрока выбрали противоположные стороны — начинаем фазу подготовки
+    if len(room["players"]) == MAX_PLAYERS and all(p["role"] for p in room["players"]):
+        room["phase"] = "preparation"
 
     return jsonify({"success": True, "room": serialize_room(room)})
 
@@ -168,10 +206,10 @@ def api_get_room(code):
 @web_blueprint.route("/api/rooms/<code>/leave", methods=["POST"])
 def api_leave_room(code):
     if "user_id" not in session:
-        return create_error("Unauthorized.", 401, "unauthorized")
+        return create_error("Unauthorized.", 401)
 
-    clean_code = code.strip().upper()
-    room = ROOMS.get(clean_code)
+    code_clean = (code or "").strip().upper()
+    room = rooms.get(code_clean)
     if not room:
         return jsonify({"success": True})
 
@@ -179,7 +217,7 @@ def api_leave_room(code):
     room["players"] = [p for p in room["players"] if p["user_id"] != user_id]
 
     if not room["players"]:
-        del ROOMS[clean_code]
+        del rooms[code_clean]
     elif room["host_id"] == user_id:
         room["host_id"] = room["players"][0]["user_id"]
 

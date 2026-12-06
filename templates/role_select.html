@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DENIAL OS — SELECT SIDE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/role_select.css', v=3) }}">
+</head>
+<body class="matrix-page">
+
+    <!-- Новый терминальный переход при подтверждении -->
+    <div id="transition-overlay" class="transition-overlay">
+        <div class="transition-box">
+            <div id="transition-status" class="transition-status">PROTOCOL ACCEPTED</div>
+            <div class="transition-bar-wrap">
+                <div id="transition-bar" class="transition-bar"></div>
+            </div>
+            <div id="transition-sub" class="transition-sub">INITIALIZING MODULE...</div>
+        </div>
+    </div>
+
+    <!-- Сцена с фоном -->
+    <div id="scene" class="scene"
+         data-img-both="{{ url_for('static', filename='images/matrix1.png') }}"
+         data-img-single="{{ url_for('static', filename='images/matrix2.png') }}">
+
+        <div id="scene-bg" class="scene-bg"></div>
+        <div class="vignette"></div>
+
+        <!-- Состояние 1: две голографические иконки на разведённых ладонях -->
+        <div id="pills-both" class="pills-layer">
+            <button type="button" class="holo-icon blue-icon" id="pill-antivirus" aria-label="Antivirus">
+                <span class="icon-glow"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+            </button>
+
+            <button type="button" class="holo-icon red-icon" id="pill-virus" aria-label="Virus">
+                <span class="icon-glow"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.93 4.93l3.54 3.54M15.54 15.54l3.54 3.54M19.07 4.93l-3.54 3.54M8.46 15.54l-3.54 3.54"/>
+                    <circle cx="12" cy="2" r="1" fill="currentColor"/>
+                    <circle cx="12" cy="22" r="1" fill="currentColor"/>
+                    <circle cx="2" cy="12" r="1" fill="currentColor"/>
+                    <circle cx="22" cy="12" r="1" fill="currentColor"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Состояние 2: одна иконка в сложенных ладонях -->
+        <div id="pill-single-layer" class="pills-layer hidden">
+            <div id="pill-single" class="holo-icon single-icon">
+                <span class="icon-glow"></span>
+                <div id="single-icon-svg" class="single-icon-svg"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Заголовок сверху -->
+    <div id="top-prompt" class="top-prompt">
+        <div id="prompt-title" class="prompt-title">CHOOSE YOUR SIDE</div>
+        <div id="prompt-sub" class="prompt-sub">[ PROTOCOL_INIT // SELECT SIDE ]</div>
+    </div>
+
+    <!-- Информационная панель снизу -->
+    <div id="role-info" class="role-info hidden">
+        <h2 id="role-title" class="role-title">ROLE</h2>
+        <p id="role-desc" class="role-desc"></p>
+        <div class="role-actions">
+            <button type="button" class="matrix-btn confirm-btn" id="btn-confirm">ACCEPT FATE</button>
+            <button type="button" class="matrix-btn cancel-btn" id="btn-cancel">DECLINE</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/role_select.js', v=3) }}" defer></script>
+</body>
+</html>

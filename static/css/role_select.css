@@ -1,0 +1,416 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.matrix-page {
+    width: 100vw;
+    height: 100vh;
+    background: #050508;
+    overflow: hidden;
+    font-family: 'Share Tech Mono', monospace, Arial, sans-serif;
+    color: #ffffff;
+    position: relative;
+}
+
+/* --- СЦЕНА И ФОН --- */
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.scene-bg {
+    position: absolute;
+    /* Увеличенный запас, чтобы при поднятии рук вверх не вылезали края */
+    inset: -20%;
+    background-size: cover;
+    background-position: center 88%;
+    animation: camera-breathe 10s ease-in-out infinite alternate;
+    transition: filter 0.3s ease;
+}
+
+/* Поднимаем руки выше + лёгкий наклон */
+@keyframes camera-breathe {
+    0%   { transform: translateY(-7%) rotate(-3.5deg) scale(1.06); }
+    100% { transform: translateY(-7%) rotate(-3.5deg) scale(1.10); }
+}
+
+/* Режим «лодочки»: руки высоко над панелью */
+.scene.mode-single .scene-bg {
+    animation: camera-breathe-single 10s ease-in-out infinite alternate;
+}
+
+@keyframes camera-breathe-single {
+    0%   { transform: translateY(-13%) scale(1.04); }
+    100% { transform: translateY(-13%) scale(1.08); }
+}
+
+.vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background:
+        radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.85) 100%),
+        linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.3) 26%, transparent 50%);
+}
+
+/* --- ГОЛОГРАФИЧЕСКИЕ ИКОНКИ --- */
+.pills-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    transition: opacity 0.25s ease;
+}
+
+.pills-layer.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.holo-icon {
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.holo-icon svg {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.icon-glow {
+    position: absolute;
+    inset: -42px;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(28px);
+    opacity: 0.72;
+    z-index: 1;
+}
+
+/* Левая ладонь — Антивирус (сдвинуто левее и чуть ниже относительно руки) */
+.blue-icon {
+    top: 62%;
+    left: 19%;
+    color: #5ee7ff;
+    filter: drop-shadow(0 0 18px rgba(0, 210, 255, 0.9));
+    animation: float-blue 2.6s ease-in-out infinite alternate;
+}
+.blue-icon .icon-glow {
+    background: radial-gradient(circle, rgba(0, 210, 255, 0.8), transparent 70%);
+}
+.blue-icon:hover {
+    transform: translate(-50%, -58%) scale(1.2);
+    filter: drop-shadow(0 0 38px rgba(0, 235, 255, 1));
+}
+
+/* Правая ладонь — Вирус (сдвинуто правее и чуть ниже относительно руки) */
+.red-icon {
+    top: 63%;
+    left: 77%;
+    color: #ff4d6d;
+    filter: drop-shadow(0 0 18px rgba(255, 40, 80, 0.9));
+    animation: float-red 2.6s ease-in-out infinite alternate;
+}
+.red-icon .icon-glow {
+    background: radial-gradient(circle, rgba(255, 40, 80, 0.8), transparent 70%);
+}
+.red-icon:hover {
+    transform: translate(-50%, -58%) scale(1.2);
+    filter: drop-shadow(0 0 38px rgba(255, 50, 90, 1));
+}
+
+/* Одна крупная иконка над сложенными ладонями */
+.single-icon {
+    top: 38%;
+    left: 50%;
+    width: 165px;
+    height: 165px;
+    cursor: default;
+}
+
+.single-icon-svg {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.single-icon.is-antivirus {
+    color: #70ecff;
+    animation: pulse-blue-strong 1.2s ease-in-out infinite alternate;
+}
+.single-icon.is-antivirus .icon-glow {
+    background: radial-gradient(circle, rgba(0, 225, 255, 0.9), transparent 70%);
+}
+
+.single-icon.is-virus {
+    color: #ff4d6d;
+    animation: pulse-red-strong 1.2s ease-in-out infinite alternate;
+}
+.single-icon.is-virus .icon-glow {
+    background: radial-gradient(circle, rgba(255, 40, 80, 0.9), transparent 70%);
+}
+
+@keyframes float-blue {
+    0%   { transform: translate(-50%, -50%); filter: drop-shadow(0 0 14px rgba(0, 210, 255, 0.65)); }
+    100% { transform: translate(-50%, -60%); filter: drop-shadow(0 0 32px rgba(0, 225, 255, 1)); }
+}
+@keyframes float-red {
+    0%   { transform: translate(-50%, -50%); filter: drop-shadow(0 0 14px rgba(255, 40, 80, 0.65)); }
+    100% { transform: translate(-50%, -60%); filter: drop-shadow(0 0 32px rgba(255, 50, 90, 1)); }
+}
+@keyframes pulse-blue-strong {
+    0%   { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 22px rgba(0, 225, 255, 0.85)); }
+    100% { transform: translate(-50%, -56%) scale(1.12); filter: drop-shadow(0 0 46px rgba(0, 235, 255, 1)); }
+}
+@keyframes pulse-red-strong {
+    0%   { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 22px rgba(255, 40, 80, 0.85)); }
+    100% { transform: translate(-50%, -56%) scale(1.12); filter: drop-shadow(0 0 46px rgba(255, 50, 90, 1)); }
+}
+
+/* --- ЗАГОЛОВОК СВЕРХУ --- */
+.top-prompt {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.prompt-title {
+    font-size: clamp(3rem, 5.5vw, 5.2rem);
+    font-weight: 900;
+    letter-spacing: 16px;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow:
+        -4px 0 16px rgba(0, 210, 255, 0.9),
+         4px 0 16px rgba(255, 40, 80, 0.9),
+         0 0 40px rgba(255, 255, 255, 0.4);
+    animation: title-flicker 4s infinite;
+}
+
+.prompt-sub {
+    margin-top: 12px;
+    font-size: 1.15rem;
+    letter-spacing: 8px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes title-flicker {
+    0%, 92%, 100% { opacity: 1; }
+    93% { opacity: 0.6; transform: skewX(-4deg); }
+    95% { opacity: 1; transform: skewX(0); }
+    97% { opacity: 0.75; transform: skewX(3deg); }
+}
+
+.top-prompt.hidden {
+    opacity: 0;
+}
+
+/* --- ИНФОРМАЦИОННАЯ ПАНЕЛЬ СНИЗУ --- */
+.role-info {
+    position: absolute;
+    bottom: 2.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(740px, 92vw);
+    background: rgba(8, 10, 16, 0.88);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 20px 32px;
+    text-align: center;
+    z-index: 20;
+    backdrop-filter: blur(8px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.role-info.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(30px);
+    pointer-events: none;
+}
+
+.role-title {
+    font-size: 2.1rem;
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+}
+
+.role-desc {
+    font-size: 1.12rem;
+    color: #d6d6e0;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.role-actions {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+}
+
+.matrix-btn {
+    background: transparent;
+    border: 2px solid #ffffff;
+    padding: 12px 32px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.cancel-btn {
+    border-color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.7);
+}
+.cancel-btn:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.role-info.theme-antivirus {
+    border-color: #00d2ff;
+    box-shadow: 0 0 35px rgba(0, 210, 255, 0.25);
+}
+.role-info.theme-antivirus .role-title {
+    color: #00d2ff;
+    text-shadow: 0 0 14px rgba(0, 210, 255, 0.75);
+}
+.role-info.theme-antivirus .confirm-btn {
+    border-color: #00d2ff;
+    color: #00d2ff;
+}
+.role-info.theme-antivirus .confirm-btn:hover {
+    background: #00d2ff;
+    color: #050508;
+}
+
+.role-info.theme-virus {
+    border-color: #ff2850;
+    box-shadow: 0 0 35px rgba(255, 40, 80, 0.25);
+}
+.role-info.theme-virus .role-title {
+    color: #ff2850;
+    text-shadow: 0 0 14px rgba(255, 40, 80, 0.75);
+}
+.role-info.theme-virus .confirm-btn {
+    border-color: #ff2850;
+    color: #ff2850;
+}
+.role-info.theme-virus .confirm-btn:hover {
+    background: #ff2850;
+    color: #050508;
+}
+
+/* --- ГЛИТЧ-ПЕРЕХОД МЕЖДУ КАДРАМИ --- */
+.glitch-transition {
+    animation: swap-glitch 0.42s steps(2, end);
+}
+
+@keyframes swap-glitch {
+    0%   { transform: translate(0); filter: contrast(1) hue-rotate(0deg); }
+    20%  { transform: translate(-18px, 6px) skewX(-12deg); filter: contrast(2.4) hue-rotate(90deg) invert(0.3); }
+    40%  { transform: translate(20px, -8px) skewX(14deg); filter: contrast(2.8) hue-rotate(-90deg) invert(0.8); }
+    65%  { transform: translate(-10px, 4px) skewX(-6deg); filter: contrast(2) hue-rotate(45deg); }
+    85%  { transform: translate(8px, -3px) skewX(4deg); filter: contrast(1.4); }
+    100% { transform: translate(0); filter: contrast(1) hue-rotate(0deg); }
+}
+
+/* --- НОВЫЙ ТЕРМИНАЛЬНЫЙ ПЕРЕХОД ПРИ ПОДТВЕРЖДЕНИИ --- */
+.transition-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.03) 0px,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 2px,
+            transparent 4px
+        ),
+        rgba(5, 6, 10, 0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.transition-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.transition-box {
+    width: min(520px, 85vw);
+    text-align: center;
+}
+
+.transition-status {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 6px;
+    margin-bottom: 22px;
+}
+
+.transition-bar-wrap {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.transition-bar {
+    width: 0%;
+    height: 100%;
+    transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.transition-sub {
+    font-size: 0.95rem;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.transition-overlay.theme-antivirus .transition-status {
+    color: #00d2ff;
+    text-shadow: 0 0 18px rgba(0, 210, 255, 0.85);
+}
+.transition-overlay.theme-antivirus .transition-bar {
+    background: #00d2ff;
+    box-shadow: 0 0 16px #00d2ff;
+}
+
+.transition-overlay.theme-virus .transition-status {
+    color: #ff2850;
+    text-shadow: 0 0 18px rgba(255, 40, 80, 0.85);
+}
+.transition-overlay.theme-virus .transition-bar {
+    background: #ff2850;
+    box-shadow: 0 0 16px #ff2850;
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DENIAL OS — DUO LOBBY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/room.css') }}">
+</head>
+<body class="room-page" data-username="{{ username }}">
+
+    <div class="scanlines"></div>
+
+    <main class="room-shell">
+        <header class="room-header">
+            <div class="sys-path">DENIAL OS // ROOT // <span id="path-tail">DUO_LOBBY</span></div>
+            <h1 id="lobby-title" class="lobby-title">ONLINE LOBBY</h1>
+            <p class="operator-tag">
+                <span id="label-operator">OPERATOR:</span>
+                <strong>{{ username }}</strong>
+            </p>
+        </header>
+
+        <!-- ЭКРАН 1: СОЗДАНИЕ ИЛИ ПОДКЛЮЧЕНИЕ -->
+        <section id="view-entry" class="entry-grid">
+
+            <!-- Блок: Создать комнату -->
+            <div class="panel-card panel-create">
+                <div class="panel-tab">HOST_01</div>
+                <div class="panel-body">
+                    <h2 id="create-title" class="panel-title">CREATE ROOM</h2>
+                    <p id="create-desc" class="panel-desc">
+                        Generate an encrypted 5-character room code and invite a second operator to connect.
+                    </p>
+                    <button type="button" id="btn-create-room" class="action-btn btn-primary">
+                        INITIALIZE ROOM
+                    </button>
+                </div>
+            </div>
+
+            <!-- Блок: Войти по коду -->
+            <div class="panel-card panel-join">
+                <div class="panel-tab">JOIN_02</div>
+                <div class="panel-body">
+                    <h2 id="join-title" class="panel-title">JOIN BY CODE</h2>
+                    <p id="join-desc" class="panel-desc">
+                        Enter the 5-character access code provided by the host operator.
+                    </p>
+                    <form id="join-form" class="join-form" autocomplete="off">
+                        <input
+                            type="text"
+                            id="input-room-code"
+                            class="code-input"
+                            maxlength="5"
+                            placeholder="X7K9Q"
+                            spellcheck="false"
+                        >
+                        <button type="submit" id="btn-join-room" class="action-btn btn-secondary">
+                            CONNECT
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ЭКРАН 2: ВНУТРИ СОЗДАННОЙ КОМНАТЫ -->
+        <section id="view-room" class="room-active hidden">
+
+            <!-- Верхняя плашка с кодом комнаты -->
+            <div class="room-code-bar">
+                <div class="code-info">
+                    <span id="label-room-code" class="code-label">ROOM ACCESS CODE</span>
+                    <div id="display-room-code" class="code-value">-----</div>
+                </div>
+                <button type="button" id="btn-copy-code" class="copy-btn">COPY CODE</button>
+            </div>
+
+            <!-- Два слота игроков -->
+            <div class="slots-grid">
+                <div id="slot-1" class="player-slot slot-empty">
+                    <div class="slot-header">
+                        <span class="slot-index">SLOT_01</span>
+                        <span id="slot-1-badge" class="slot-badge">WAITING</span>
+                    </div>
+                    <div id="slot-1-name" class="slot-name">---</div>
+                    <div id="slot-1-status" class="slot-status">OFFLINE</div>
+                </div>
+
+                <div id="slot-2" class="player-slot slot-empty">
+                    <div class="slot-header">
+                        <span class="slot-index">SLOT_02</span>
+                        <span id="slot-2-badge" class="slot-badge">WAITING</span>
+                    </div>
+                    <div id="slot-2-name" class="slot-name">---</div>
+                    <div id="slot-2-status" class="slot-status">WAITING FOR OPERATOR...</div>
+                </div>
+            </div>
+
+            <!-- Статус и кнопки действий внутри комнаты -->
+            <div class="room-controls">
+                <div id="room-status-line" class="room-status-line">
+                    WAITING FOR SECOND OPERATOR (1/2)...
+                </div>
+                <div class="room-buttons">
+                    <button type="button" id="btn-choose-side" class="action-btn btn-primary" disabled>
+                        SELECT SIDE
+                    </button>
+                    <button type="button" id="btn-leave-room" class="action-btn btn-danger">
+                        LEAVE ROOM
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Системное уведомление / ошибки -->
+        <div id="room-toast" class="room-toast" aria-live="polite"></div>
+
+        <footer class="room-footer">
+            <button type="button" id="btn-back-modes" class="back-btn">← BACK TO MODES</button>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/room.js') }}" defer></script>
+</body>
+</html>

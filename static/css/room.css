@@ -1,0 +1,417 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.room-page {
+    min-height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0, 210, 255, 0.09), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(255, 40, 80, 0.08), transparent 45%),
+        #07080e;
+    font-family: 'Share Tech Mono', monospace, Arial, sans-serif;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 2px,
+        transparent 4px
+    );
+}
+
+.hidden {
+    display: none !important;
+}
+
+.room-shell {
+    position: relative;
+    z-index: 5;
+    width: min(960px, 92vw);
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+}
+
+/* --- ШАПКА --- */
+.room-header {
+    text-align: center;
+}
+
+.sys-path {
+    font-size: 0.92rem;
+    letter-spacing: 4px;
+    color: rgba(165, 108, 255, 0.85);
+    margin-bottom: 10px;
+}
+
+.lobby-title {
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    text-shadow:
+        -3px 0 14px rgba(0, 210, 255, 0.6),
+         3px 0 14px rgba(255, 40, 80, 0.6);
+    margin-bottom: 10px;
+}
+
+.operator-tag {
+    font-size: 0.98rem;
+    letter-spacing: 3px;
+    color: #9b9db3;
+}
+
+.operator-tag strong {
+    color: #00d2ff;
+    margin-left: 6px;
+}
+
+/* --- ЭКРАН 1: СОЗДАНИЕ / ВХОД --- */
+.entry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+@media (max-width: 780px) {
+    .entry-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-tab {
+    width: 118px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: rgba(18, 20, 32, 0.95);
+    border: 1px solid rgba(0, 210, 255, 0.5);
+    border-bottom: none;
+    color: #00d2ff;
+    clip-path: polygon(0 0, 84% 0, 100% 100%, 0% 100%);
+}
+
+.panel-join .panel-tab {
+    border-color: rgba(165, 108, 255, 0.55);
+    color: #a56cff;
+}
+
+.panel-body {
+    flex-grow: 1;
+    padding: 28px;
+    background: rgba(14, 16, 26, 0.9);
+    border: 1px solid rgba(0, 210, 255, 0.45);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.panel-join .panel-body {
+    border-color: rgba(165, 108, 255, 0.45);
+}
+
+.panel-title {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+}
+
+.panel-desc {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: #a7aac0;
+    flex-grow: 1;
+}
+
+.join-form {
+    display: flex;
+    gap: 12px;
+}
+
+.code-input {
+    flex: 1;
+    min-width: 0;
+    background: rgba(6, 8, 14, 0.9);
+    border: 1px solid rgba(165, 108, 255, 0.5);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.35rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.code-input:focus {
+    border-color: #a56cff;
+    box-shadow: 0 0 18px rgba(165, 108, 255, 0.35);
+}
+
+/* --- КНОПКИ --- */
+.action-btn {
+    background: transparent;
+    border: 2px solid #ffffff;
+    padding: 13px 26px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    text-transform: uppercase;
+}
+
+.action-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn-primary {
+    border-color: #00d2ff;
+    color: #00d2ff;
+}
+.btn-primary:hover {
+    background: #00d2ff;
+    color: #050508;
+    box-shadow: 0 0 24px rgba(0, 210, 255, 0.45);
+}
+
+.btn-secondary {
+    border-color: #a56cff;
+    color: #a56cff;
+}
+.btn-secondary:hover {
+    background: #a56cff;
+    color: #050508;
+    box-shadow: 0 0 24px rgba(165, 108, 255, 0.45);
+}
+
+.btn-danger {
+    border-color: rgba(255, 77, 109, 0.7);
+    color: #ff4d6d;
+}
+.btn-danger:hover {
+    background: #ff2850;
+    border-color: #ff2850;
+    color: #050508;
+}
+
+/* --- ЭКРАН 2: АКТИВНАЯ КОМНАТА --- */
+.room-active {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.room-code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 28px;
+    background: rgba(14, 16, 26, 0.92);
+    border: 1px solid rgba(0, 210, 255, 0.55);
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.12);
+}
+
+.code-label {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: #8f93ab;
+    margin-bottom: 6px;
+}
+
+.code-value {
+    font-size: 2.3rem;
+    font-weight: bold;
+    letter-spacing: 10px;
+    color: #00d2ff;
+    text-shadow: 0 0 16px rgba(0, 210, 255, 0.55);
+}
+
+.copy-btn {
+    background: rgba(0, 210, 255, 0.1);
+    border: 1px solid #00d2ff;
+    color: #00d2ff;
+    padding: 11px 22px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+    background: #00d2ff;
+    color: #050508;
+}
+
+/* Слоты операторов */
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+@media (max-width: 700px) {
+    .slots-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.player-slot {
+    padding: 24px;
+    background: rgba(12, 14, 22, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.player-slot.slot-filled {
+    border-color: rgba(0, 210, 255, 0.65);
+    box-shadow: 0 0 24px rgba(0, 210, 255, 0.14);
+}
+
+.slot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    color: #7d8094;
+}
+
+.slot-badge {
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.74rem;
+}
+
+.slot-filled .slot-badge {
+    color: #00d2ff;
+    border-color: #00d2ff;
+    background: rgba(0, 210, 255, 0.1);
+}
+
+.slot-name {
+    font-size: 1.65rem;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+.slot-empty .slot-name {
+    color: #55586b;
+}
+
+.slot-status {
+    font-size: 0.88rem;
+    letter-spacing: 2px;
+    color: #7d8094;
+}
+
+.slot-filled .slot-status {
+    color: #58f29c;
+}
+
+/* Нижний блок управления комнатой */
+.room-controls {
+    padding: 22px 26px;
+    background: rgba(12, 14, 22, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.room-status-line {
+    font-size: 0.98rem;
+    letter-spacing: 3px;
+    color: #cfd2e6;
+    text-align: center;
+}
+
+.room-status-line.is-ready {
+    color: #58f29c;
+    text-shadow: 0 0 12px rgba(88, 242, 156, 0.45);
+}
+
+.room-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* Уведомления */
+.room-toast {
+    min-height: 24px;
+    text-align: center;
+    font-size: 0.95rem;
+    letter-spacing: 2.5px;
+    color: #ff4d6d;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.room-toast.is-info {
+    color: #00d2ff;
+}
+
+.room-toast.visible {
+    opacity: 1;
+}
+
+/* Кнопка Назад */
+.room-footer {
+    display: flex;
+    justify-content: center;
+}
+
+.back-btn {
+    background: rgba(12, 14, 22, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #cfd2e6;
+    padding: 12px 30px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.back-btn:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
