@@ -4,44 +4,173 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Denial OS — Desktop</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css', v=3) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css', v=20) }}">
 </head>
 <body class="theme-cozy">
-    <!-- Верхняя компактная плашка фазы матча -->
+    
     <div id="match-hud" class="match-hud">
         <div class="hud-left">
             <span id="hud-role-badge" class="hud-badge">РОЛЬ</span>
             <span id="hud-phase-label" class="hud-phase">ПОДГОТОВКА</span>
             <span id="hud-timer" class="hud-timer">02:00</span>
+            <span id="hud-income-badge" class="hud-income" title="Пассивный доход: старт +6★/мин, серая зона 45–55% ЦП: +12★/мин">+6★/мин</span>
+            <span id="hud-bot-badge" class="hud-bot-badge hidden" title="Локальный ИИ-бот обучается на ваших действиях в реальном времени (без API)">🤖 ИИ: 0%</span>
         </div>
         <div class="hud-right">
-            <span id="hud-hint" class="hud-hint">Откройте «Этот компьютер» или папки и выберите файлы</span>
+            <span id="hud-hint" class="hud-hint">Откройте «Этот компьютер» и выберите файлы</span>
+            <button id="btn-open-skills" class="hud-btn hud-btn-skills" type="button">🌳 Дерево навыков</button>
             <button id="btn-finish-prep" class="hud-btn" type="button">Завершить подготовку →</button>
         </div>
     </div>
 
-    <!-- Оверлей ожидания для Антивируса на время 2-минутной подготовки Вируса -->
     <div id="av-prep-lock" class="av-prep-lock hidden">
         <div class="av-prep-card">
             <div class="av-prep-tag">DENIAL GUARD // ОЖИДАНИЕ ИНИЦИАЛИЗАЦИИ</div>
             <h2>ВИРУС ПРОНИКАЕТ В СИСТЕМУ</h2>
-            <p>Противник использует 2-минутную фазу подготовки, чтобы спрятать заражённые файлы в директориях компьютера.</p>
+            <p>Противник использует 2-минутную фазу подготовки, чтобы скрытно заразить файлы и запустить фоновые процессы.</p>
             <div id="av-prep-countdown" class="av-prep-countdown">02:00</div>
-            <button id="btn-skip-bot-prep" class="os-btn" type="button">Ускорить подготовку бота (тест)</button>
+        </div>
+    </div>
+
+    <div id="glitch-overlay" class="glitch-overlay hidden"></div>
+    <div id="sabotage-layer" class="sabotage-layer"></div>
+
+    <div id="folder-picker-modal" class="os-modal-overlay hidden">
+        <div class="os-modal-card fp-wide-card">
+            <div class="os-modal-head">
+                <span id="fp-title">Внедрение процесса</span>
+                <button type="button" class="win-ctrl-btn win-close" id="fp-close">×</button>
+            </div>
+            <div class="os-modal-body">
+                <div class="fp-section-head">
+                    <span>1. Выберите имя маскировки (5 случайных из 20):</span>
+                    <button type="button" class="ribbon-btn" id="fp-reroll-names">🎲 Другие 5</button>
+                </div>
+                <div id="fp-names-grid" class="fp-names-grid"></div>
+
+                <div class="fp-section-head" style="margin-top:14px;">
+                    <span>2. Выберите целевую папку для внедрения:</span>
+                </div>
+                <div id="fp-list" class="fp-list"></div>
+            </div>
+            <div class="os-modal-foot">
+                <button type="button" class="os-btn secondary" id="fp-cancel">Отмена</button>
+                <button type="button" class="os-btn danger" id="fp-confirm" disabled>Внедрить сюда</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="minigame-modal" class="os-modal-overlay hidden">
+        <div class="os-modal-card mg-card">
+            <div class="os-modal-head">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span id="mg-tier-badge" class="mg-tier-badge">УР. 1</span>
+                    <span id="mg-title">Проверка доступа</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <span id="mg-timer" class="mg-timer">25с</span>
+                    <button type="button" class="win-ctrl-btn win-close" id="mg-close">×</button>
+                </div>
+            </div>
+            <div class="mg-progress-bar"><div id="mg-progress-fill" class="mg-progress-fill"></div></div>
+            <div class="os-modal-body">
+                <p id="mg-subtitle" class="mg-subtitle"></p>
+                <div id="mg-stage" class="mg-stage"></div>
+                <div id="mg-feedback" class="mg-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="phase5-overlay" class="p5-overlay hidden">
+        <div class="p5-shell">
+            <div class="p5-top-bar">
+                <div class="p5-core-box p5-virus-box">
+                    <div class="p5-core-label">☣️ ЯДРО ВИРУСА</div>
+                    <div class="p5-hp-track"><div id="p5-virus-hp-fill" class="p5-hp-fill virus-fill"></div></div>
+                    <div id="p5-virus-hp-text" class="p5-hp-text">1000 / 1000 HP</div>
+                </div>
+
+                <div class="p5-center-meta">
+                    <div class="p5-phase-title" id="p5-phase-title">ФАЗА 5 // АТАКА НА ЯДРО</div>
+                    <div class="p5-round-line">
+                        <span>Раунд <strong id="p5-round-num">1</strong></span>
+                        <span>•</span>
+                        <span>Усталость Ядра: <strong id="p5-fatigue-mult" style="color:#fbbf24;">1.00x</strong></span>
+                    </div>
+                    <div id="p5-macro-summary" class="p5-macro-summary"></div>
+                </div>
+
+                <div class="p5-core-box p5-av-box">
+                    <div class="p5-core-label">🛡️ ЯДРО АНТИВИРУСА</div>
+                    <div class="p5-hp-track"><div id="p5-av-hp-fill" class="p5-hp-fill av-fill"></div></div>
+                    <div id="p5-av-hp-text" class="p5-hp-text">1000 / 1000 HP</div>
+                </div>
+            </div>
+
+            <div class="p5-arena-wrap">
+                <canvas id="p5-canvas" width="580" height="310"></canvas>
+                <div id="p5-stage-banner" class="p5-stage-banner">УКЛОНЯЙТЕСЬ (WASD / СТРЕЛКИ / МЫШЬ) И СОБИРАЙТЕ ЗЕЛЁНЫЕ СФЕРЫ!</div>
+            </div>
+
+            <div id="p5-rt-actions" class="p5-rt-actions">
+                <button type="button" id="p5-act-strike" class="p5-act-btn p5-act-attack">
+                    <span class="p5-key-tag">SPACE / 1</span>
+                    <strong>⚡ ВНЕЗАПНАЯ АТАКА</strong>
+                    <small id="p5-cd-strike">Готово</small>
+                </button>
+                <button type="button" id="p5-act-blue" class="p5-act-btn p5-act-blue">
+                    <span class="p5-key-tag">E / 2</span>
+                    <strong>💙 СИНЯЯ ДУША (ГРАВИТАЦИЯ)</strong>
+                    <small id="p5-cd-blue">Готово</small>
+                </button>
+                <button type="button" id="p5-act-ult" class="p5-act-btn p5-act-ult">
+                    <span class="p5-key-tag">Q / 3</span>
+                    <strong>🔥 ОМЕГА-КОМБО (ВОЛНЫ БОССОВ)</strong>
+                    <small id="p5-cd-ult">Готово</small>
+                </button>
+            </div>
+
+            <div id="p5-end-panel" class="p5-end-panel hidden">
+                <h2 id="p5-end-title">МАТЧ ЗАВЕРШЁН</h2>
+                <p id="p5-end-desc"></p>
+                <div id="p5-match-summary" class="p5-match-summary hidden"></div>
+                <div id="p5-redirect-note" class="p5-redirect-note hidden"></div>
+                <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;">
+                    <button type="button" id="p5-btn-menu" class="os-btn hidden">🏠 В главное меню</button>
+                    <button type="button" id="p5-btn-rematch" class="os-btn">Сыграть ещё раз</button>
+                    <button type="button" id="p5-btn-exit" class="os-btn secondary">Закрыть арену</button>
+                </div>
+            </div>
+
+            <div class="p5-bottom-bar">
+                <span id="p5-controls-hint">WASD/Мышь: уклонение • Space: Внезапная атака • E: Синяя душа (Санс) • Q: Омега-комбо • Зелёные сферы = +65 HP</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="os-context-menu" class="os-context-menu hidden"></div>
+
+    <div id="bsod-overlay" class="bsod-overlay hidden">
+        <div class="bsod-inner">
+            <div class="bsod-sad">:(</div>
+            <h2>На вашем ПК возникла проблема, и его необходимо перезагрузить.</h2>
+            <p id="bsod-reason" class="bsod-reason">Антивирус удалил критическую системную директорию Denial OS. Победа присуждена Вирусу.</p>
+            <div class="bsod-code">Код остановки: CRITICAL_SYSTEM_OBJECT_DELETED</div>
+            <div style="margin-top:26px;display:flex;gap:12px;">
+                <button type="button" class="os-btn" onclick="window.location.href='/modes'">Вернуться к выбору режима</button>
+                <button type="button" class="os-btn secondary" onclick="window.location.reload()">Перезапустить систему</button>
+            </div>
         </div>
     </div>
 
     <div id="desktop" class="desktop">
-        <!-- Сетка ярлыков -->
+        
         <div id="desktop-icons" class="desktop-icons"></div>
 
-        <!-- Слой открытых окон -->
         <div id="windows-layer" class="windows-layer"></div>
 
-        <!-- Всплывающее уведомление (тост) -->
         <div id="os-toast" class="os-toast hidden"></div>
 
-        <!-- Меню «Пуск» -->
         <div id="start-menu" class="start-menu hidden">
             <div class="start-left">
                 <div class="start-header">Меню «Пуск» — Denial OS</div>
@@ -56,18 +185,20 @@
                     <span id="start-username">Девушка-дизайнер</span>
                 </div>
                 <button class="start-link" data-open-app="explorer">Этот компьютер</button>
+                <button class="start-link" data-open-app="bin">Корзина</button>
                 <button class="start-link" data-open-app="antivirus">Denial Guard</button>
                 <button class="start-link" data-open-app="taskmgr">Диспетчер задач</button>
+                <button class="start-link" data-open-app="skills">🌳 Дерево навыков</button>
                 <button class="start-link" data-open-app="settings">Параметры</button>
-                <button class="start-link" data-open-app="notes">Блокнот</button>
+                <button class="start-link" data-open-app="browser">🌐 Браузер</button>
+                <button class="start-link" data-open-app="paint">🎨 Paint</button>
+                <button class="start-link" data-open-app="notes">📝 Блокнот</button>
                 <div class="start-divider"></div>
-                <button class="start-link" id="btn-regen-pc">🔄 Случайный ПК (тест)</button>
                 <button class="start-link start-exit" onclick="window.location.href='/modes'">⏻ Выйти в меню</button>
             </div>
         </div>
     </div>
 
-    <!-- Панель задач -->
     <footer class="taskbar">
         <button id="start-btn" class="taskbar-start" title="Пуск">
             <img id="tray-icon-start" src="/static/images/themes/cozy/start.png" alt="Пуск">
@@ -75,7 +206,7 @@
 
         <div class="taskbar-search">
             <span>🔍</span>
-            <input type="text" id="taskbar-search-input" placeholder="Поиск файлов...">
+            <input type="text" id="taskbar-search-input" placeholder="Поиск по компьютеру...">
         </div>
 
         <div class="taskbar-pinned">
@@ -91,13 +222,17 @@
             <button class="pin-btn" data-open-app="settings" title="Параметры">
                 <img id="pin-icon-settings" src="/static/images/themes/cozy/settings.png" alt="Параметры">
             </button>
+            <button class="pin-btn" data-open-app="browser" title="Браузер"><img id="pin-icon-browser" src="/static/images/themes/cozy/browser.png" alt="Браузер"></button>
+            <button class="pin-btn" data-open-app="paint" title="Paint"><img id="pin-icon-paint" src="/static/images/themes/cozy/paint.png" alt="Paint"></button>
+            <button class="pin-btn pin-skills" data-open-app="skills" title="Дерево навыков">🌳</button>
         </div>
 
         <div id="taskbar-windows" class="taskbar-windows"></div>
 
         <div class="taskbar-tray">
-            <div class="tray-pill tray-points" id="tray-points" title="Очки">★ 15</div>
-            <div class="tray-pill tray-cpu" id="tray-cpu" title="Нагрузка ЦП">ЦП: 10%</div>
+            <div class="tray-pill tray-points" id="tray-points" title="Очки навыков (старт: 30)">★ 30</div>
+            <div class="tray-pill tray-sig" id="tray-sig" title="Сигнатура угрозы Антивируса (100% открывает USB_CORE)">Сигн: 0%</div>
+            <div class="tray-pill tray-cpu" id="tray-cpu" title="Нагрузка ЦП (≥85% открывает USB_CORE)">ЦП: 14%</div>
             <div class="tray-icons">
                 <img id="tray-icon-wifi" src="/static/images/themes/cozy/wifi.png" alt="Wi-Fi" title="Wi-Fi подключён">
                 <img id="tray-icon-volume" src="/static/images/themes/cozy/volume.png" alt="Звук" title="Звук">
@@ -112,6 +247,6 @@
         </div>
     </footer>
 
-    <script src="{{ url_for('static', filename='js/game.js', v=3) }}"></script>
+    <script src="{{ url_for('static', filename='js/game.js', v=20) }}"></script>
 </body>
 </html>
