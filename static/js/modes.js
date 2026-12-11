@@ -18,14 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
             descOnline: "Create a private room or join via code. Face another operator in real-time asymmetric warfare.",
             metaOnline: "2 PLAYERS // PVP",
 
-            badgeChaos: "IN DEVELOPMENT",
-            titleChaos: "CHAOS MODE",
-            descChaos: "Corrupted kernel rules. Accelerated CPU overload, random system glitches, and unpredictable anomalies.",
-            metaChaos: "UNSTABLE // ???",
-
             lockedTag: "LOCKED",
             backBtn: "← BACK TO MENU",
-            toastChaos: "[ ACCESS DENIED ] CHAOS KERNEL IS CORRUPTED // IN DEVELOPMENT"
         },
         ru: {
             pageTitle: "DENIAL OS — ВЫБОР РЕЖИМА",
@@ -43,14 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
             descOnline: "Создайте комнату или подключитесь по коду. Асимметричная дуэль против другого игрока в реальном времени.",
             metaOnline: "2 ИГРОКА // PVP",
 
-            badgeChaos: "В РАЗРАБОТКЕ",
-            titleChaos: "ХАОС МОД",
-            descChaos: "Повреждённые правила ядра. Ускоренная перегрузка ЦП, случайные системные сбои и непредсказуемые аномалии.",
-            metaChaos: "НЕСТАБИЛЬНО // ???",
-
             lockedTag: "ЗАКРЫТО",
             backBtn: "← НАЗАД В МЕНЮ",
-            toastChaos: "[ ДОСТУП ЗАПРЕЩЁН ] ЯДРО ХАОСА ПОВРЕЖДЕНО // В РАЗРАБОТКЕ"
         }
     };
 
@@ -70,11 +58,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("title-online").textContent = t.titleOnline;
     document.getElementById("desc-online").textContent = t.descOnline;
     document.getElementById("meta-online").textContent = t.metaOnline;
-
-    document.getElementById("badge-chaos").textContent = t.badgeChaos;
-    document.getElementById("title-chaos").textContent = t.titleChaos;
-    document.getElementById("desc-chaos").textContent = t.descChaos;
-    document.getElementById("meta-chaos").textContent = t.metaChaos;
 
     document.querySelectorAll(".folder-lock-tag").forEach(el => {
         el.textContent = t.lockedTag;
@@ -113,9 +96,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("folder-online").addEventListener("click", () => {
         navigateWithGlitch("/room");
     });
-
-    const folderChaos = document.getElementById("folder-chaos");
-    folderChaos.addEventListener("click", () => triggerLocked(folderChaos, t.toastChaos));
 
     document.getElementById("btn-back-menu").addEventListener("click", () => {
         window.location.assign("/menu");

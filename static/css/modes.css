@@ -16,7 +16,6 @@ body.modes-page {
     flex-direction: column;
 }
 
-/* --- ФОН --- */
 .bg-grid {
     position: fixed;
     inset: 0;
@@ -43,7 +42,6 @@ body.modes-page {
         radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.88) 100%);
 }
 
-/* --- ШАПКА --- */
 .modes-header {
     position: relative;
     z-index: 10;
@@ -99,7 +97,6 @@ body.modes-page {
     transform: translateX(-4px);
 }
 
-/* --- ОСНОВНОЙ КОНТЕНТ --- */
 .modes-shell {
     position: relative;
     z-index: 10;
@@ -133,10 +130,9 @@ body.modes-page {
     color: rgba(255, 255, 255, 0.55);
 }
 
-/* --- СЕТКА ПАПОК --- */
 .folders-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(260px, 350px));
+    grid-template-columns: repeat(2, minmax(260px, 380px));
     gap: 32px;
     width: 100%;
     justify-content: center;
@@ -155,7 +151,6 @@ body.modes-page {
     transition: transform 0.25s ease;
 }
 
-/* Язычок папки сверху */
 .folder-tab {
     align-self: flex-start;
     padding: 6px 18px;
@@ -232,7 +227,6 @@ body.modes-page {
     letter-spacing: 2px;
 }
 
-/* --- АКТИВНАЯ ПАПКА (VS BOT) --- */
 .active-folder .folder-tab {
     border-color: #00d2ff;
     color: #00d2ff;
@@ -269,7 +263,6 @@ body.modes-page {
     box-shadow: 0 12px 40px rgba(0, 210, 255, 0.25);
 }
 
-/* --- ЗАБЛОКИРОВАННЫЕ ПАПКИ (ONLINE) --- */
 .locked-folder {
     opacity: 0.72;
 }
@@ -303,30 +296,6 @@ body.modes-page {
     opacity: 0.88;
 }
 
-/* --- ХАОС МОД (ПОВРЕЖДЁННАЯ КРАСНАЯ ПАПКА) --- */
-.chaos-folder .folder-tab {
-    border-color: rgba(255, 40, 80, 0.45);
-    color: #ff4d6d;
-    background: rgba(255, 40, 80, 0.08);
-}
-
-.chaos-folder .folder-body {
-    border-color: rgba(255, 40, 80, 0.35);
-    background: rgba(24, 10, 16, 0.72);
-}
-
-.icon-chaos {
-    color: #ff4d6d;
-    opacity: 0.75;
-}
-
-.badge-chaos {
-    color: #ff4d6d;
-    border-color: rgba(255, 40, 80, 0.55);
-    background: rgba(255, 40, 80, 0.12);
-}
-
-/* Анимация отказа при клике на закрытую папку */
 .shake-denied {
     animation: denied-shake 0.35s ease;
 }
@@ -339,7 +308,6 @@ body.modes-page {
     80%      { transform: translateX(5px); }
 }
 
-/* Глитч при переходе в выбор стороны */
 .page-glitch {
     animation: modes-glitch 0.35s steps(2, end);
 }
@@ -351,7 +319,6 @@ body.modes-page {
     100% { filter: contrast(1); transform: translate(0); }
 }
 
-/* --- УВЕДОМЛЕНИЕ СНИЗУ --- */
 .system-toast {
     position: fixed;
     bottom: 34px;

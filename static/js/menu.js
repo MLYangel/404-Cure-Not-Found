@@ -1,7 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    // --- ДАННЫЕ О ДОСТИЖЕНИЯХ И ВИТРИНЕ ---
-
     const achievementsData = [
         { id: 'creator', rarity: 'iridium', icon: 'C', titleKey: 'ach_creator_title', descKey: 'ach_creator_desc', current: 1, max: 1, hidden: true },
         { id: 'tester', rarity: 'iridium', icon: 'β', titleKey: 'ach_tester_title', descKey: 'ach_tester_desc', current: 1, max: 1, hidden: true },
@@ -12,8 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     window.showcaseSlots = ['creator', 'tester', null];
-
-    // --- ФУНКЦИИ УПРАВЛЕНИЯ ВИТРИНОЙ ---
 
     window.addToShowcase = function(achId) {
         const emptyIndex = window.showcaseSlots.indexOf(null);
@@ -100,8 +96,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // --- СОХРАНЁННЫЕ НАСТРОЙКИ (ЯЗЫК, ТЕМА, ГРОМКОСТЬ) ---
-
     const langs = ['en', 'ru'];
     let currentLang = localStorage.getItem('denial_lang') || 'en';
     let pendingLangIndex = langs.indexOf(currentLang) !== -1 ? langs.indexOf(currentLang) : 0;
@@ -144,8 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-
-    // --- 1. УПРАВЛЕНИЕ ОКНАМИ И ВКЛАДКАМИ НАСТРОЕК ---
 
     document.querySelectorAll('.modal-trigger').forEach(button => {
         button.addEventListener('click', () => {
@@ -199,16 +191,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // --- 2. ЛОГИКА ВЫХОДА ИЗ АККАУНТА ---
-
     const btnLogoutYes = document.getElementById('btn-logout-yes');
     if (btnLogoutYes) {
         btnLogoutYes.addEventListener('click', async () => {
             window.location.assign('/auth');
         });
     }
-
-    // --- 3. СИСТЕМА ЛОКАЛИЗАЦИИ ---
 
     const translations = {
         'en': {
@@ -256,7 +244,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             'achievements_title': 'ACHIEVEMENTS',
             'extras_title': 'EXTRA MODULES',
-            'extras_desc': 'Additional content unavailable.',
+            'extras_credits_title': 'CREDITS & THANKS',
+            'extras_desc': 'Special thanks to mandinhart for the Cozy Icons pack (itch.io).',
 
             'ach_creator_title': 'CREATOR',
             'ach_creator_desc': 'Project Architect.',
@@ -324,7 +313,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             'achievements_title': 'ДОСТИЖЕНИЯ',
             'extras_title': 'ДОПОЛНИТЕЛЬНЫЕ МОДУЛИ',
-            'extras_desc': 'Дополнительный контент недоступен.',
+            'extras_credits_title': 'БЛАГОДАРНОСТИ',
+            'extras_desc': 'Отдельная благодарность автору mandinhart за набор иконок Cozy Icons (itch.io).',
 
             'ach_creator_title': 'СОЗДАТЕЛЬ',
             'ach_creator_desc': 'Архитектор проекта.',
@@ -417,6 +407,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setText('.lang-achievements-title', 'achievements_title');
         setText('.lang-extras-title', 'extras_title');
+        setText('.lang-extras-credits-title', 'extras_credits_title');
         setText('.lang-extras-desc', 'extras_desc');
 
         renderShowcase();
@@ -489,7 +480,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Инициализация при старте
     applyTheme();
     syncVolumeSliders();
     applyLanguage();

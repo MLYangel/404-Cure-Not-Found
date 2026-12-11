@@ -8,14 +8,12 @@
 </head>
 <body class="menu-page">
 
-    <!-- Фоновое видео на весь экран -->
     <div class="menu-background">
         <video id="bg-video" class="menu-background-video" autoplay muted loop playsinline preload="auto">
             <source src="{{ url_for('static', filename='videos/menu-screen1.mp4') }}" type="video/mp4">
         </video>
     </div>
 
-    <!-- Основной интерфейс: только кнопки слева -->
     <main class="menu-shell">
         <aside class="sidebar">
             <div class="user-welcome">
@@ -42,9 +40,6 @@
         </aside>
     </main>
 
-    <!-- СИСТЕМНЫЕ ОКНА -->
-
-    <!-- Настройки -->
     <div class="modal-overlay" id="modal-settings" hidden>
         <div class="modal-window fullscreen-gray">
             <div class="modal-content settings-content">
@@ -136,7 +131,6 @@
         </div>
     </div>
 
-    <!-- Окно подтверждения выхода -->
     <div class="modal-overlay" id="modal-logout" hidden>
         <div class="modal-window" style="width: 450px; min-height: auto;">
             <header class="modal-header" style="background: rgba(211, 69, 102, 0.15); border-color: #d34566;">
@@ -157,7 +151,6 @@
         </div>
     </div>
 
-    <!-- Профиль -->
     <div class="modal-overlay" id="modal-profile" hidden>
         <div class="modal-window">
             <header class="modal-header">
@@ -166,7 +159,7 @@
             </header>
             <div class="modal-content">
                 <div class="profile-layout">
-                    <!-- Шапка: аватар, ник и теги -->
+                    
                     <div class="profile-header">
                         <div class="avatar-frame">
                             <div class="avatar-silhouette"></div>
@@ -180,7 +173,6 @@
                         </div>
                     </div>
 
-                    <!-- Общая статистика -->
                     <div class="profile-stats">
                         <div class="stat-box">
                             <h4 class="lang-stat-matches">MATCHES</h4>
@@ -196,7 +188,6 @@
                         </div>
                     </div>
 
-                    <!-- Статистика ролей -->
                     <div class="profile-roles">
                         <div class="role-stat virus-stat">
                             <h4 class="lang-stat-virus">VIRUS</h4>
@@ -208,11 +199,10 @@
                         </div>
                     </div>
 
-                    <!-- Стенд достижений (Динамический контейнер) -->
                     <div class="profile-showcase">
                         <h4 class="lang-stat-showcase">ACHIEVEMENTS SHOWCASE</h4>
                         <div class="showcase-slots" id="showcase-container">
-                            <!-- Слоты генерируются через JS -->
+                            
                         </div>
                     </div>
                 </div>
@@ -220,7 +210,6 @@
         </div>
     </div>
 
-    <!-- Достижения -->
     <div class="modal-overlay" id="modal-achievements" hidden>
         <div class="modal-window">
             <header class="modal-header">
@@ -228,15 +217,14 @@
                 <button class="close-modal-btn" data-close="modal-achievements">×</button>
             </header>
             <div class="modal-content">
-                <!-- Динамический список достижений -->
+                
                 <div class="achievements-list" id="achievements-container">
-                    <!-- Достижения генерируются через JS -->
+                    
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Дополнительно -->
     <div class="modal-overlay" id="modal-extras" hidden>
         <div class="modal-window">
             <header class="modal-header">
@@ -244,7 +232,10 @@
                 <button class="close-modal-btn" data-close="modal-extras">×</button>
             </header>
             <div class="modal-content">
-                <p class="lang-extras-desc">Additional content unavailable.</p>
+                <div style="padding: 12px 4px; line-height: 1.6;">
+                    <h3 class="lang-extras-credits-title" style="margin-bottom: 10px; letter-spacing: 1px;">CREDITS &amp; THANKS</h3>
+                    <p class="lang-extras-desc" style="margin-bottom: 10px;">Special thanks to mandinhart for the Cozy Icons pack (itch.io).</p>
+                </div>
             </div>
         </div>
     </div>

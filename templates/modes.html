@@ -19,7 +19,6 @@
 
         <section class="folders-grid">
 
-            <!-- ПАПКА 1: Миссии против бота (Активная) -->
             <button type="button" class="folder-card folder-active" id="folder-bot">
                 <div class="folder-tab">DIR_01</div>
                 <div class="folder-body">
@@ -46,7 +45,6 @@
                 </div>
             </button>
 
-            <!-- ПАПКА 2: Онлайн режим (Открыта -> /room) -->
             <button type="button" class="folder-card folder-active" id="folder-online">
                 <div class="folder-tab">DIR_02</div>
                 <div class="folder-body">
@@ -72,34 +70,8 @@
                 </div>
             </button>
 
-            <!-- ПАПКА 3: Хаос мод (В разработке) -->
-            <button type="button" class="folder-card folder-locked folder-chaos" id="folder-chaos">
-                <div class="folder-tab">DIR_66</div>
-                <div class="folder-body">
-                    <div class="folder-top">
-                        <div class="folder-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                                <line x1="12" y1="9" x2="12" y2="13"/>
-                                <line x1="12" y1="17" x2="12.01" y2="17"/>
-                            </svg>
-                        </div>
-                        <span class="folder-badge badge-chaos" id="badge-chaos">IN DEVELOPMENT</span>
-                    </div>
-                    <h2 class="folder-title" id="title-chaos">CHAOS MODE</h2>
-                    <p class="folder-desc" id="desc-chaos">
-                        Corrupted kernel rules. Accelerated CPU overload, random system glitches, and unpredictable anomalies.
-                    </p>
-                    <div class="folder-footer">
-                        <span class="folder-meta" id="meta-chaos">UNSTABLE // ???</span>
-                        <span class="folder-lock-tag">LOCKED</span>
-                    </div>
-                </div>
-            </button>
-
         </section>
 
-        <!-- Системное уведомление при клике на закрытую папку -->
         <div id="status-toast" class="status-toast" aria-live="polite"></div>
 
         <footer class="modes-footer">
