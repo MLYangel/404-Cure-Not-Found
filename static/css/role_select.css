@@ -14,7 +14,6 @@ body.matrix-page {
     position: relative;
 }
 
-/* --- СЦЕНА И ФОН --- */
 .scene {
     position: relative;
     width: 100%;
@@ -24,7 +23,7 @@ body.matrix-page {
 
 .scene-bg {
     position: absolute;
-    /* Увеличенный запас, чтобы при поднятии рук вверх не вылезали края */
+    
     inset: -20%;
     background-size: cover;
     background-position: center 88%;
@@ -32,13 +31,11 @@ body.matrix-page {
     transition: filter 0.3s ease;
 }
 
-/* Поднимаем руки выше + лёгкий наклон */
 @keyframes camera-breathe {
     0%   { transform: translateY(-7%) rotate(-3.5deg) scale(1.06); }
     100% { transform: translateY(-7%) rotate(-3.5deg) scale(1.10); }
 }
 
-/* Режим «лодочки»: руки высоко над панелью */
 .scene.mode-single .scene-bg {
     animation: camera-breathe-single 10s ease-in-out infinite alternate;
 }
@@ -58,7 +55,6 @@ body.matrix-page {
         linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.3) 26%, transparent 50%);
 }
 
-/* --- ГОЛОГРАФИЧЕСКИЕ ИКОНКИ --- */
 .pills-layer {
     position: absolute;
     inset: 0;
@@ -102,7 +98,6 @@ body.matrix-page {
     z-index: 1;
 }
 
-/* Левая ладонь — Антивирус (сдвинуто левее и чуть ниже относительно руки) */
 .blue-icon {
     top: 62%;
     left: 19%;
@@ -118,7 +113,6 @@ body.matrix-page {
     filter: drop-shadow(0 0 38px rgba(0, 235, 255, 1));
 }
 
-/* Правая ладонь — Вирус (сдвинуто правее и чуть ниже относительно руки) */
 .red-icon {
     top: 63%;
     left: 77%;
@@ -134,7 +128,6 @@ body.matrix-page {
     filter: drop-shadow(0 0 38px rgba(255, 50, 90, 1));
 }
 
-/* Одна крупная иконка над сложенными ладонями */
 .single-icon {
     top: 38%;
     left: 50%;
@@ -183,7 +176,6 @@ body.matrix-page {
     100% { transform: translate(-50%, -56%) scale(1.12); filter: drop-shadow(0 0 46px rgba(255, 50, 90, 1)); }
 }
 
-/* --- ЗАГОЛОВОК СВЕРХУ --- */
 .top-prompt {
     position: absolute;
     top: 5%;
@@ -227,7 +219,6 @@ body.matrix-page {
     opacity: 0;
 }
 
-/* --- ИНФОРМАЦИОННАЯ ПАНЕЛЬ СНИЗУ --- */
 .role-info {
     position: absolute;
     bottom: 2.5%;
@@ -324,7 +315,6 @@ body.matrix-page {
     color: #050508;
 }
 
-/* --- ГЛИТЧ-ПЕРЕХОД МЕЖДУ КАДРАМИ --- */
 .glitch-transition {
     animation: swap-glitch 0.42s steps(2, end);
 }
@@ -338,7 +328,6 @@ body.matrix-page {
     100% { transform: translate(0); filter: contrast(1) hue-rotate(0deg); }
 }
 
-/* --- НОВЫЙ ТЕРМИНАЛЬНЫЙ ПЕРЕХОД ПРИ ПОДТВЕРЖДЕНИИ --- */
 .transition-overlay {
     position: fixed;
     inset: 0;

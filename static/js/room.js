@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
                 renderRoomState(data.room);
             } catch {
-                // временная ошибка сети — повторим на следующем тике
+
             }
         }, 1500);
     }
@@ -243,7 +243,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Переход на экран выбора стороны из дуо-лобби
     btnChooseSide?.addEventListener("click", () => {
         if (!currentRoomCode) return;
         stopPolling();
@@ -258,7 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 await fetch(`/api/rooms/${encodeURIComponent(codeToLeave)}/leave`, { method: "POST" });
             } catch {
-                // ignore
+
             }
         }
         viewRoom?.classList.add("hidden");

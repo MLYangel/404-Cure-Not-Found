@@ -20,10 +20,8 @@
             </p>
         </header>
 
-        <!-- ЭКРАН 1: СОЗДАНИЕ ИЛИ ПОДКЛЮЧЕНИЕ -->
         <section id="view-entry" class="entry-grid">
 
-            <!-- Блок: Создать комнату -->
             <div class="panel-card panel-create">
                 <div class="panel-tab">HOST_01</div>
                 <div class="panel-body">
@@ -37,7 +35,6 @@
                 </div>
             </div>
 
-            <!-- Блок: Войти по коду -->
             <div class="panel-card panel-join">
                 <div class="panel-tab">JOIN_02</div>
                 <div class="panel-body">
@@ -63,10 +60,8 @@
 
         </section>
 
-        <!-- ЭКРАН 2: ВНУТРИ СОЗДАННОЙ КОМНАТЫ -->
         <section id="view-room" class="room-active hidden">
 
-            <!-- Верхняя плашка с кодом комнаты -->
             <div class="room-code-bar">
                 <div class="code-info">
                     <span id="label-room-code" class="code-label">ROOM ACCESS CODE</span>
@@ -75,7 +70,6 @@
                 <button type="button" id="btn-copy-code" class="copy-btn">COPY CODE</button>
             </div>
 
-            <!-- Два слота игроков -->
             <div class="slots-grid">
                 <div id="slot-1" class="player-slot slot-empty">
                     <div class="slot-header">
@@ -96,7 +90,6 @@
                 </div>
             </div>
 
-            <!-- Статус и кнопки действий внутри комнаты -->
             <div class="room-controls">
                 <div id="room-status-line" class="room-status-line">
                     WAITING FOR SECOND OPERATOR (1/2)...
@@ -113,7 +106,6 @@
 
         </section>
 
-        <!-- Системное уведомление / ошибки -->
         <div id="room-toast" class="room-toast" aria-live="polite"></div>
 
         <footer class="room-footer">

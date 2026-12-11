@@ -48,7 +48,6 @@ body.room-page {
     gap: 34px;
 }
 
-/* --- ШАПКА --- */
 .room-header {
     text-align: center;
 }
@@ -81,7 +80,6 @@ body.room-page {
     margin-left: 6px;
 }
 
-/* --- ЭКРАН 1: СОЗДАНИЕ / ВХОД --- */
 .entry-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -170,7 +168,6 @@ body.room-page {
     box-shadow: 0 0 18px rgba(165, 108, 255, 0.35);
 }
 
-/* --- КНОПКИ --- */
 .action-btn {
     background: transparent;
     border: 2px solid #ffffff;
@@ -221,7 +218,6 @@ body.room-page {
     color: #050508;
 }
 
-/* --- ЭКРАН 2: АКТИВНАЯ КОМНАТА --- */
 .room-active {
     display: flex;
     flex-direction: column;
@@ -273,7 +269,6 @@ body.room-page {
     color: #050508;
 }
 
-/* Слоты операторов */
 .slots-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -342,7 +337,6 @@ body.room-page {
     color: #58f29c;
 }
 
-/* Нижний блок управления комнатой */
 .room-controls {
     padding: 22px 26px;
     background: rgba(12, 14, 22, 0.88);
@@ -372,7 +366,6 @@ body.room-page {
     gap: 16px;
 }
 
-/* Уведомления */
 .room-toast {
     min-height: 24px;
     text-align: center;
@@ -391,7 +384,6 @@ body.room-page {
     opacity: 1;
 }
 
-/* Кнопка Назад */
 .room-footer {
     display: flex;
     justify-content: center;

@@ -8,7 +8,6 @@
 </head>
 <body class="matrix-page">
 
-    <!-- Новый терминальный переход при подтверждении -->
     <div id="transition-overlay" class="transition-overlay">
         <div class="transition-box">
             <div id="transition-status" class="transition-status">PROTOCOL ACCEPTED</div>
@@ -19,7 +18,6 @@
         </div>
     </div>
 
-    <!-- Сцена с фоном -->
     <div id="scene" class="scene"
          data-img-both="{{ url_for('static', filename='images/matrix1.png') }}"
          data-img-single="{{ url_for('static', filename='images/matrix2.png') }}">
@@ -27,7 +25,6 @@
         <div id="scene-bg" class="scene-bg"></div>
         <div class="vignette"></div>
 
-        <!-- Состояние 1: две голографические иконки на разведённых ладонях -->
         <div id="pills-both" class="pills-layer">
             <button type="button" class="holo-icon blue-icon" id="pill-antivirus" aria-label="Antivirus">
                 <span class="icon-glow"></span>
@@ -50,7 +47,6 @@
             </button>
         </div>
 
-        <!-- Состояние 2: одна иконка в сложенных ладонях -->
         <div id="pill-single-layer" class="pills-layer hidden">
             <div id="pill-single" class="holo-icon single-icon">
                 <span class="icon-glow"></span>
@@ -59,13 +55,11 @@
         </div>
     </div>
 
-    <!-- Заголовок сверху -->
     <div id="top-prompt" class="top-prompt">
         <div id="prompt-title" class="prompt-title">CHOOSE YOUR SIDE</div>
         <div id="prompt-sub" class="prompt-sub">[ PROTOCOL_INIT // SELECT SIDE ]</div>
     </div>
 
-    <!-- Информационная панель снизу -->
     <div id="role-info" class="role-info hidden">
         <h2 id="role-title" class="role-title">ROLE</h2>
         <p id="role-desc" class="role-desc"></p>

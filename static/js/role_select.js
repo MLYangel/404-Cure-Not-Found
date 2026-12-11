@@ -141,19 +141,17 @@ document.addEventListener("DOMContentLoaded", () => {
             takenRoles = newTaken;
             applyTakenState();
 
-            // Если соперник успел занять роль, которую мы сейчас рассматриваем (до подтверждения)
             if (!roleConfirmed && selectedRole && takenRoles.has(selectedRole)) {
                 alert(t.roleTaken);
                 cancelRole();
             }
 
-            // Если мы уже подтвердили и оба игрока выбрали стороны -> стартуем!
             if (roleConfirmed && data.room.phase === "preparation") {
                 clearInterval(duoPollTimer);
                 window.location.assign(`/game?mode=duo&room=${encodeURIComponent(roomCode)}&role=${selectedRole}`);
             }
         } catch {
-            // повторим на следующем тике
+
         }
     }
 
@@ -222,7 +220,6 @@ document.addEventListener("DOMContentLoaded", () => {
     btnConfirm?.addEventListener("click", async () => {
         if (!selectedRole || isTransitioning || roleConfirmed) return;
 
-        // В дуо сначала резервируем сторону на сервере
         if (mode === "duo" && roomCode) {
             try {
                 const res = await fetch(`/api/rooms/${encodeURIComponent(roomCode)}/role`, {
@@ -266,7 +263,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        // Режим против бота — сразу переходим в /game
         roleConfirmed = true;
         isTransitioning = true;
         if (roleInfo) roleInfo.classList.add("hidden");
