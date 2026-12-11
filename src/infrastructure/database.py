@@ -2,7 +2,7 @@ import os
 import sqlite3
 
 CURRENT_DIRECTORY = os.path.dirname(os.path.abspath(__file__))
-# Поднимаемся на две папки вверх (infrastructure -> src -> корень), чтобы users.db лежал в корне
+
 PROJECT_ROOT = os.path.dirname(os.path.dirname(CURRENT_DIRECTORY))
 DATABASE_PATH = os.path.join(PROJECT_ROOT, "users.db")
 

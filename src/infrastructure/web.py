@@ -13,7 +13,6 @@ rooms = {}
 MAX_PLAYERS = 2
 PREPARATION_SECONDS = 120
 
-
 def generate_room_code():
     allowed_characters = string.ascii_uppercase + string.digits
     while True:
@@ -21,7 +20,6 @@ def generate_room_code():
         room_code = "".join(code_letters)
         if room_code not in rooms:
             return room_code
-
 
 def make_initial_game_state(profile_id="designer"):
     return {
@@ -57,7 +55,6 @@ def make_initial_game_state(profile_id="designer"):
         "win_reason": "",
     }
 
-
 def serialize_room(room):
     players_output = []
     for player_item in room["players"]:
@@ -79,18 +76,15 @@ def serialize_room(room):
         "players": players_output,
     }
 
-
 @web_blueprint.route("/")
 def index_page():
     return render_template("start.html")
-
 
 @web_blueprint.route("/auth")
 def auth_page():
     if "user_id" in session:
         return redirect(url_for("web.menu_page"))
     return render_template("auth.html")
-
 
 @web_blueprint.route("/menu")
 def menu_page():
@@ -99,13 +93,11 @@ def menu_page():
     current_username = session.get("username", "Operator")
     return render_template("menu.html", username=current_username)
 
-
 @web_blueprint.route("/modes")
 def modes_page():
     if "user_id" not in session:
         return redirect(url_for("web.auth_page"))
     return render_template("modes.html")
-
 
 @web_blueprint.route("/room")
 def room_page():
@@ -114,13 +106,11 @@ def room_page():
     current_username = session.get("username", "Operator")
     return render_template("room.html", username=current_username)
 
-
 @web_blueprint.route("/role-select")
 def role_select_page():
     if "user_id" not in session:
         return redirect(url_for("web.auth_page"))
     return render_template("role_select.html")
-
 
 @web_blueprint.route("/game")
 def game_page():
@@ -128,14 +118,12 @@ def game_page():
         return redirect(url_for("web.auth_page"))
     return render_template("game.html")
 
-
 def create_error(message, status_code=400):
     response_body = {
         "success": False,
         "message": message,
     }
     return jsonify(response_body), status_code
-
 
 @web_blueprint.route("/api/rooms/create", methods=["POST"])
 def api_create_room():
@@ -176,7 +164,6 @@ def api_create_room():
         "success": True,
         "room": serialize_room(rooms[room_code]),
     })
-
 
 @web_blueprint.route("/api/rooms/join", methods=["POST"])
 def api_join_room():
@@ -227,7 +214,6 @@ def api_join_room():
         "room": serialize_room(room),
     })
 
-
 @web_blueprint.route("/api/rooms/<code>", methods=["GET"])
 def api_get_room(code):
     if "user_id" not in session:
@@ -245,7 +231,6 @@ def api_get_room(code):
         "current_user_id": session["user_id"],
         "room": serialize_room(room),
     })
-
 
 @web_blueprint.route("/api/rooms/<code>/role", methods=["POST"])
 def api_choose_role(code):
@@ -312,7 +297,6 @@ def api_choose_role(code):
         "room": serialize_room(room),
     })
 
-
 @web_blueprint.route("/api/rooms/<code>/leave", methods=["POST"])
 def api_leave_room(code):
     if "user_id" not in session:
@@ -338,7 +322,6 @@ def api_leave_room(code):
         room["host_id"] = room["players"][0]["user_id"]
 
     return jsonify({"success": True})
-
 
 @web_blueprint.route("/api/rooms/<code>/state", methods=["GET"])
 def api_room_game_state(code):
@@ -376,7 +359,6 @@ def api_room_game_state(code):
         "prep_seconds_left": prep_seconds_left,
         "game": game_state,
     })
-
 
 @web_blueprint.route("/api/rooms/<code>/action", methods=["POST"])
 def api_room_game_action(code):
@@ -635,7 +617,6 @@ def api_room_game_action(code):
 
     return jsonify({"success": True})
 
-
 @web_blueprint.route("/api/register", methods=["POST"])
 def api_register():
     request_data = request.get_json(silent=True)
@@ -689,7 +670,6 @@ def api_register():
         "success": True,
         "redirect": url_for("web.menu_page"),
     })
-
 
 @web_blueprint.route("/api/login", methods=["POST"])
 def api_login():

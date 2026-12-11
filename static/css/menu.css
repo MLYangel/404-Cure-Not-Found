@@ -1,4 +1,3 @@
-/* Обнуление и базовые настройки */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -21,7 +20,6 @@ body.menu-page {
     font-family: 'Share Tech Mono', monospace, Arial, sans-serif;
     color: white;
 
-    /* Светлая тема (Фиолетовая) */
     --accent-color: #a56cff;
     --accent-hover: rgba(165, 108, 255, 0.2);
     --border-color: rgba(165, 108, 255, 0.4);
@@ -29,7 +27,6 @@ body.menu-page {
     --text-muted: #8a8a9d;
 }
 
-/* Тёмная тема (Красная) */
 body.menu-page[data-theme="dark"] {
     --accent-color: #d34566;
     --accent-hover: rgba(211, 69, 102, 0.2);
@@ -38,7 +35,6 @@ body.menu-page[data-theme="dark"] {
     --text-muted: #9d8a8a;
 }
 
-/* Фоновое видео на весь экран */
 .menu-background {
     position: absolute;
     inset: 0;
@@ -52,7 +48,6 @@ body.menu-page[data-theme="dark"] {
     opacity: 0.85;
 }
 
-/* Основной интерфейс (поверх видео) */
 .menu-shell {
     position: absolute;
     inset: 0;
@@ -62,7 +57,6 @@ body.menu-page[data-theme="dark"] {
     padding-left: 8%;
 }
 
-/* Боковая панель */
 .sidebar {
     display: flex;
     flex-direction: column;
@@ -86,7 +80,6 @@ body.menu-page[data-theme="dark"] {
     transition: color 0.3s;
 }
 
-/* Кнопки навигации */
 .navigation {
     display: flex;
     flex-direction: column;
@@ -123,7 +116,6 @@ body.menu-page[data-theme="dark"] {
     transform: none;
 }
 
-/* --- МОДАЛЬНЫЕ ОКНА --- */
 .modal-overlay {
     position: absolute;
     inset: 0;
@@ -183,7 +175,6 @@ body.menu-page[data-theme="dark"] {
     overflow-y: auto;
 }
 
-/* --- НАСТРОЙКИ (ПОЛНОЭКРАННАЯ ЗАГЛУШКА) --- */
 .modal-window.fullscreen-gray {
     width: 100vw;
     height: 100vh;
@@ -320,7 +311,6 @@ input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cur
 .text-btn:hover { color: var(--text-bright); text-decoration: underline; }
 .divider { color: var(--border-color); }
 
-/* Глитч-эффект */
 .glitch-active { animation: apply-glitch 0.6s cubic-bezier(.25, .46, .45, .94) both; }
 
 @keyframes apply-glitch {
@@ -334,7 +324,6 @@ input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cur
     100% { filter: hue-rotate(0deg) contrast(1); transform: translateX(0); }
 }
 
-/* --- СТРУКТУРА ПРОФИЛЯ --- */
 .profile-layout { display: flex; flex-direction: column; gap: 30px; }
 .profile-header { display: flex; gap: 20px; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
 
@@ -373,7 +362,6 @@ input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cur
 .profile-showcase h4 { margin-bottom: 15px; font-size: 1.1rem; color: var(--accent-color); }
 .showcase-slots { display: flex; gap: 15px; }
 
-/* Динамические слоты достижений */
 .slot {
     width: 80px; height: 80px; display: flex; justify-content: center; align-items: center;
     position: relative; cursor: pointer; transition: transform 0.2s;
@@ -402,8 +390,6 @@ input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cur
 .rarity-silver-box .slot-icon { color: var(--color-silver); }
 .rarity-bronze-box .slot-icon { color: var(--color-bronze); }
 
-
-/* --- СПИСОК ДОСТИЖЕНИЙ --- */
 .achievements-list { display: flex; flex-direction: column; gap: 15px; }
 
 .ach-card {
@@ -438,7 +424,6 @@ input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cur
 .ach-progress-row { display: flex; justify-content: space-between; align-items: center; }
 .ach-progress-text { font-size: 0.8rem; color: var(--text-muted); }
 
-/* Кнопка "Добавить на витрину" */
 .ach-action-btn {
     background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color);
     padding: 5px 15px; font-size: 0.8rem; cursor: pointer; font-family: inherit; font-weight: bold;

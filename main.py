@@ -3,10 +3,8 @@ from flask import Flask
 from src.infrastructure.database import init_database
 from src.infrastructure.web import web_blueprint
 
-# Определяем абсолютный путь к корню проекта
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Явно указываем Flask, где искать шаблоны и статику
 app = Flask(
     __name__,
     template_folder=os.path.join(BASE_DIR, "templates"),
@@ -17,10 +15,8 @@ app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY", "dev-only-change-t
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
-# Подключаем маршруты
 app.register_blueprint(web_blueprint)
 
-# Инициализируем БД
 init_database()
 
 if __name__ == "__main__":

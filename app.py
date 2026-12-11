@@ -19,11 +19,6 @@ import threading
 import uuid
 import sqlite3
 
-
-# ==========================================
-# НАСТРОЙКА ПРИЛОЖЕНИЯ
-# ==========================================
-
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get(
     "FLASK_SECRET_KEY",
@@ -47,16 +42,10 @@ DATABASE_PATH = os.path.join(
     "users.db",
 )
 
-
-# ==========================================
-# БАЗА ДАННЫХ И АККАУНТЫ
-# ==========================================
-
 def get_db():
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
     return connection
-
 
 def init_db():
     with get_db() as db:
@@ -73,32 +62,22 @@ def init_db():
             """
         )
 
-
 def valid_username(username):
     return bool(
         re.fullmatch(r"[\w.-]{3,20}", username, flags=re.UNICODE)
     )
 
-
 def valid_password(password):
     return isinstance(password, str) and 8 <= len(password) <= 128
-
 
 def api_error(message, status=400):
     return jsonify({"success": False, "message": message}), status
 
-
 init_db()
-
-
-# ==========================================
-# СТРАНИЦЫ
-# ==========================================
 
 @app.route("/")
 def index():
     return render_template("start.html")
-
 
 @app.route("/auth")
 def auth():
@@ -106,7 +85,6 @@ def auth():
         return redirect(url_for("menu"))
 
     return render_template("auth.html")
-
 
 @app.route("/menu")
 def menu():
@@ -118,18 +96,12 @@ def menu():
         username=session.get("username", "Operator"),
     )
 
-
 @app.route("/game")
 def game():
     if not session.get("user_id"):
         return redirect(url_for("auth"))
 
     return render_template("game.html")
-
-
-# ==========================================
-# API АВТОРИЗАЦИИ
-# ==========================================
 
 @app.route("/api/register", methods=["POST"])
 def api_register():
@@ -179,7 +151,6 @@ def api_register():
         "redirect": url_for("menu"),
     })
 
-
 @app.route("/api/login", methods=["POST"])
 def api_login():
     data = request.get_json(silent=True) or {}
@@ -216,7 +187,6 @@ def api_login():
         "redirect": url_for("menu"),
     })
 
-
 @app.route("/api/logout", methods=["POST"])
 def api_logout():
     session.clear()
@@ -226,11 +196,6 @@ def api_logout():
         "redirect": url_for("auth"),
     })
 
-
-# ==========================================
-# СОЗДАНИЕ КОМНАТЫ И ИГРОКОВ
-# ==========================================
-
 def create_code():
     while True:
         code = "".join(
@@ -238,7 +203,6 @@ def create_code():
         )
         if code not in rooms:
             return code
-
 
 def create_player(name, sid):
     return {
@@ -248,7 +212,6 @@ def create_player(name, sid):
         "role": None,
         "points": 0,
     }
-
 
 def create_files():
     names = [
@@ -273,7 +236,6 @@ def create_files():
         }
         for i, (name, size) in enumerate(names, start=1)
     ]
-
 
 def make_room(code, sid, name):
     player = create_player(name, sid)
@@ -300,17 +262,14 @@ def make_room(code, sid, name):
         "cooldowns": {},
     }
 
-
 def get_room(code):
     return rooms.get((code or "").strip().upper())
-
 
 def get_player(room):
     for player in room["players"].values():
         if player["sid"] == request.sid:
             return player
     return None
-
 
 def send_error(message):
     socketio.emit(
@@ -319,18 +278,15 @@ def send_error(message):
         to=request.sid,
     )
 
-
 def active_players(room):
     return [
         player for player in room["players"].values()
         if player["sid"] is not None
     ]
 
-
 def room_player_count(room):
-    # Считаем сохранённые места, включая временно отключившихся игроков.
-    return len(room["players"])
 
+    return len(room["players"])
 
 def require_player(room, roles=None, phases=None):
     player = get_player(room)
@@ -352,11 +308,6 @@ def require_player(room, roles=None, phases=None):
         return None
 
     return player
-
-
-# ==========================================
-# СОСТОЯНИЕ ИГРЫ
-# ==========================================
 
 def game_state(room):
     now = time.time()
@@ -390,7 +341,6 @@ def game_state(room):
         ),
     }
 
-
 def broadcast(code):
     room = get_room(code)
 
@@ -401,15 +351,9 @@ def broadcast(code):
             to=code,
         )
 
-
-# ==========================================
-# ПОДКЛЮЧЕНИЕ И КОМНАТЫ
-# ==========================================
-
 @socketio.on("connect")
 def connected():
     print("Игрок подключился:", request.sid)
-
 
 @socketio.on("create_room")
 def create_room_event(data):
@@ -438,7 +382,6 @@ def create_room_event(data):
 
     broadcast(code)
     print("Создана комната:", code)
-
 
 @socketio.on("join_room")
 def join_room_event(data):
@@ -481,7 +424,6 @@ def join_room_event(data):
     broadcast(code)
     print(name, "подключился к комнате", code)
 
-
 @socketio.on("rejoin_room")
 def rejoin_room_event(data):
     data = data or {}
@@ -504,14 +446,12 @@ def rejoin_room_event(data):
 
     player = None
 
-    # Надёжнее всего восстановить игрока по уникальному ID.
     if player_id:
         candidate = room["players"].get(player_id)
 
         if candidate:
             player = candidate
 
-    # Совместимость с текущим game.js, который пока передаёт имя.
     if player is None and name:
         candidates = [
             p for p in room["players"].values()
@@ -560,11 +500,6 @@ def rejoin_room_event(data):
         old_sid,
         ")",
     )
-
-
-# ==========================================
-# ВЫБОР РОЛИ
-# ==========================================
 
 @socketio.on("choose_role")
 def choose_role(data):
@@ -619,11 +554,6 @@ def choose_role(data):
 
     broadcast(code)
 
-
-# ==========================================
-# ЗАРАЖЕНИЕ ФАЙЛОВ
-# ==========================================
-
 @socketio.on("infect_file")
 def infect_file(data):
     data = data or {}
@@ -669,11 +599,6 @@ def infect_file(data):
     check_victory(room)
     broadcast(code)
 
-
-# ==========================================
-# СКАНИРОВАНИЕ
-# ==========================================
-
 @socketio.on("scan_system")
 def scan_system(data):
     data = data or {}
@@ -704,11 +629,6 @@ def scan_system(data):
                 file_obj["scanned"] = True
 
     broadcast(code)
-
-
-# ==========================================
-# ОЧИСТКА ФАЙЛОВ
-# ==========================================
 
 @socketio.on("clean_file")
 def clean_file(data):
@@ -751,11 +671,6 @@ def clean_file(data):
 
     check_victory(room)
     broadcast(code)
-
-
-# ==========================================
-# КАРАНТИН
-# ==========================================
 
 @socketio.on("quarantine_file")
 def quarantine_file(data):
@@ -804,11 +719,6 @@ def quarantine_file(data):
     check_victory(room)
     broadcast(code)
 
-
-# ==========================================
-# АТАКИ ВИРУСА
-# ==========================================
-
 def use_virus_ability(room, player, ability, cooldown):
     now = time.time()
     key = player["player_id"] + ":" + ability
@@ -821,7 +731,6 @@ def use_virus_ability(room, player, ability, cooldown):
 
     room["cooldowns"][key] = now + cooldown
     return True
-
 
 @socketio.on("popup_attack")
 def popup_attack(data):
@@ -848,7 +757,6 @@ def popup_attack(data):
     socketio.emit("popup_effect", {"duration": 10}, to=code)
     broadcast(code)
 
-
 @socketio.on("jam_attack")
 def jam_attack(data):
     data = data or {}
@@ -873,7 +781,6 @@ def jam_attack(data):
 
     socketio.emit("jam_effect", {"duration": 8}, to=code)
     broadcast(code)
-
 
 @socketio.on("quarantine_attack")
 def quarantine_attack(data):
@@ -914,11 +821,6 @@ def quarantine_attack(data):
 
     check_victory(room)
     broadcast(code)
-
-
-# ==========================================
-# УЛУЧШЕНИЯ АНТИВИРУСА
-# ==========================================
 
 @socketio.on("upgrade")
 def upgrade(data):
@@ -961,11 +863,6 @@ def upgrade(data):
 
     broadcast(code)
 
-
-# ==========================================
-# ДИСПЕТЧЕР ЗАДАЧ
-# ==========================================
-
 @socketio.on("kill_process")
 def kill_process(data):
     data = data or {}
@@ -1000,11 +897,6 @@ def kill_process(data):
 
     broadcast(code)
 
-
-# ==========================================
-# ЗАВЕРШЕНИЕ МАТЧА
-# ==========================================
-
 def check_victory(room):
     if room["winner"]:
         return
@@ -1030,8 +922,6 @@ def check_victory(room):
         for f in room["files"]
     )
 
-    # Антивирус выигрывает, когда не осталось ни заражённых,
-    # ни помещённых в карантин файлов.
     if (
         room["phase"] == "defense"
         and not any_infected
@@ -1040,11 +930,6 @@ def check_victory(room):
         room["winner"] = "antivirus"
         room["phase"] = "finished"
         room["result_message"] = "Антивирус очистил систему."
-
-
-# ==========================================
-# ТАЙМЕР ПОДГОТОВКИ
-# ==========================================
 
 def phase_timer():
     while True:
@@ -1061,11 +946,6 @@ def phase_timer():
 
                 check_victory(room)
                 broadcast(code)
-
-
-# ==========================================
-# ОТКЛЮЧЕНИЕ ИГРОКА
-# ==========================================
 
 @socketio.on("disconnect")
 def disconnected():
@@ -1084,11 +964,6 @@ def disconnected():
                 )
 
                 broadcast(code)
-
-
-# ==========================================
-# ЗАПУСК СЕРВЕРА
-# ==========================================
 
 if __name__ == "__main__":
     timer_thread = threading.Thread(
