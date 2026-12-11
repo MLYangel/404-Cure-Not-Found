@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
 
 :root {
@@ -54,10 +53,6 @@ button {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* =====================================================
-   BACKGROUND
-   ===================================================== */
-
 .auth-screen {
     position: relative;
     width: 100vw;
@@ -93,10 +88,6 @@ button {
     transition: background .35s ease;
 }
 
-/* =====================================================
-   MAIN FORM
-   ===================================================== */
-
 .auth-ui {
     position: absolute;
     left: var(--frame-left);
@@ -105,11 +96,6 @@ button {
     height: var(--frame-height);
     isolation: isolate;
 }
-
-/* =====================================================
-   LOGIN / REGISTER TABS
-   Прежний эффект переключения сохранён
-   ===================================================== */
 
 .auth-heading {
     position: absolute;
@@ -201,10 +187,6 @@ button {
     text-shadow: 0 0 8px rgba(140, 102, 232, .35);
 }
 
-/* =====================================================
-   FIELDS
-   ===================================================== */
-
 .auth-form {
     position: absolute;
     inset: 0;
@@ -281,11 +263,6 @@ button {
     border-color: #d34566;
 }
 
-/* =====================================================
-   FORGOT PASSWORD
-   Минимальные эффекты, без тряски
-   ===================================================== */
-
 .form-options {
     position: absolute;
     left: 7%;
@@ -346,11 +323,6 @@ button {
     color: #376b16;
 }
 
-/* =====================================================
-   CONTINUE BUTTON
-   Основная кнопка с умеренным глитчем
-   ===================================================== */
-
 .continue-button {
     position: absolute;
     left: 7%;
@@ -410,11 +382,6 @@ button {
     right: 18px;
     font-size: 1.2em;
 }
-
-/* =====================================================
-   LOGIN PALETTE
-   Тёмный красный оттенок вместо серо-фиолетового
-   ===================================================== */
 
 body.mode-login {
     --accent: #c52f48;
@@ -503,11 +470,6 @@ body.mode-login .text-button:hover {
     color: #f08092;
     text-shadow: 0 0 6px rgba(220, 55, 80, .24);
 }
-
-/* =====================================================
-   TAB GLITCH
-   Прежняя анимация LOGIN / REGISTER
-   ===================================================== */
 
 .auth-ui.mode-glitch {
     animation: none;
@@ -677,11 +639,6 @@ body.mode-login .text-button:hover {
     }
 }
 
-/* =====================================================
-   CONTINUE GLITCH
-   Мягче прежнего: короткие сдвиги и полосы
-   ===================================================== */
-
 .continue-button::before,
 .continue-button::after {
     content: '';
@@ -824,8 +781,6 @@ body.mode-login .text-button:hover {
     animation: continue-bands-soft .48s steps(2, end) reverse 1;
 }
 
-/* Красные полосы глитча в режиме LOGIN */
-
 body.mode-login .continue-button::before {
     background: repeating-linear-gradient(
         0deg,
@@ -842,10 +797,6 @@ body.mode-login .continue-button::after {
     border-bottom-color: rgba(40, 5, 15, .85);
     background: rgba(120, 15, 35, .14);
 }
-
-/* =====================================================
-   TRANSITION WHEN LEAVING AUTH
-   ===================================================== */
 
 .auth-screen.submit-glitch::after {
     content: '';
@@ -938,10 +889,6 @@ body.mode-login .continue-button::after {
     }
 }
 
-/* =====================================================
-   PASSWORD RECOVERY DIALOG
-   ===================================================== */
-
 .recovery-overlay {
     position: absolute;
     z-index: 10;
@@ -974,8 +921,6 @@ body.mode-login .continue-button::after {
     font-weight: 700;
     letter-spacing: .04em;
 }
-
-/* Крестик — без глитча */
 
 .window-close {
     width: 24px;
@@ -1033,8 +978,6 @@ body.mode-login .continue-button::after {
     padding: 0 20px 18px;
 }
 
-/* OK — только лёгкое изменение фона */
-
 .error-actions button {
     min-width: 82px;
     padding: 7px 18px;
@@ -1053,10 +996,6 @@ body.mode-login .continue-button::after {
     border-color: #65578e;
 }
 
-/* =====================================================
-   FOCUS STATES
-   ===================================================== */
-
 .text-button:focus-visible,
 .continue-button:focus-visible,
 .window-close:focus-visible,
@@ -1069,10 +1008,6 @@ body.mode-login .text-button:focus-visible,
 body.mode-login .continue-button:focus-visible {
     outline-color: rgba(230, 75, 100, .9);
 }
-
-/* =====================================================
-   MOBILE
-   ===================================================== */
 
 @media (max-width: 700px) {
     :root {
@@ -1133,10 +1068,6 @@ body.mode-login .continue-button:focus-visible {
     }
 }
 
-/* =====================================================
-   SHORT SCREENS
-   ===================================================== */
-
 @media (max-height: 650px) and (min-width: 701px) {
     :root {
         --frame-top: 29%;
@@ -1162,10 +1093,6 @@ body.mode-login .continue-button:focus-visible {
         bottom: 15%;
     }
 }
-
-/* =====================================================
-   REDUCED MOTION
-   ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
     *,

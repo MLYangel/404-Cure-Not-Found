@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
     const screen = document.getElementById('auth-screen');
     const ui = document.querySelector('.auth-ui');
@@ -63,7 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
         showMessage('');
         clearInvalid();
 
-        // Glitch effect when switching between registration and login.
         ui.classList.remove('mode-glitch');
         void ui.offsetWidth;
         ui.classList.add('mode-glitch');
@@ -83,8 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setMode('login');
     });
 
-    // PASSWORD RECOVERY WINDOW
-
     function openRecovery() {
         recoveryOverlay.hidden = false;
         closeRecovery.focus();
@@ -95,20 +91,16 @@ document.addEventListener('DOMContentLoaded', () => {
         forgotButton.focus();
     }
 
-    // Open the recovery window.
     forgotButton.addEventListener('click', openRecovery);
 
-    // Close it using the X button.
     closeRecovery.addEventListener('click', closeRecoveryDialog);
 
-    // Close it by clicking the darkened area outside the window.
     recoveryOverlay.addEventListener('click', (event) => {
         if (event.target === recoveryOverlay) {
             closeRecoveryDialog();
         }
     });
 
-    // Close it using Escape.
     document.addEventListener('keydown', (event) => {
         if (
             event.key === 'Escape' &&
@@ -117,8 +109,6 @@ document.addEventListener('DOMContentLoaded', () => {
             closeRecoveryDialog();
         }
     });
-
-    // FORM VALIDATION
 
     function validateForm(username, password, passwordConfirm) {
         clearInvalid();
@@ -156,8 +146,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return true;
     }
-
-    // REGISTRATION AND LOGIN
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -244,7 +232,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             screen.classList.add('submit-glitch');
 
-            // Glitch transition before opening the menu.
             window.setTimeout(() => {
                 window.location.assign(result.redirect || '/menu');
             }, 680);
@@ -262,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
             loginTab.disabled = false;
 
         } finally {
-            // Restore controls if the request failed validation.
+
             if (!screen.classList.contains('submit-glitch')) {
                 isSubmitting = false;
                 submitButton.disabled = false;
@@ -271,8 +258,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
-
-    // INITIAL STATE: REGISTER
 
     confirmField.hidden = false;
     confirmInput.disabled = false;

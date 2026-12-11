@@ -17,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
         isStarting = true;
         startButton.disabled = true;
 
-        // Запускаем музыку, но не ждём её загрузки.
         if (startAudio) {
             startAudio.volume = 0.7;
 
@@ -30,14 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        // Фоновое видео остаётся без звука.
         if (startVideo) {
             startVideo.muted = true;
         }
 
         startScreen.classList.add("is-transitioning");
 
-        // Временно проверяем сам переход.
         window.setTimeout(() => {
             window.location.href = "/auth";
         }, 950);
