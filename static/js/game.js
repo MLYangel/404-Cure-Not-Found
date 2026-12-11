@@ -754,12 +754,12 @@ function pulsePointsUI() {
 
 function updateStatsUI() {
     document.getElementById('tray-points').textContent = `★ ${points}`;
-    document.getElementById('tray-cpu').textContent = `ЦП: ${displayCpuLoad}%`;
+    document.getElementById('tray-cpu').textContent = `${tr('ЦП', 'CPU')}: ${displayCpuLoad}%`;
     const sigEl = document.getElementById('tray-sig');
-    if (sigEl) sigEl.textContent = `Сигн: ${avSignature}%`;
+    if (sigEl) sigEl.textContent = `${tr('Сигн', 'Sig')}: ${avSignature}%`;
     const perMin = getCurrentPassivePer10s() * 6;
     const badge = document.getElementById('hud-income-badge');
-    if (badge) badge.textContent = `+${perMin}★/мин`;
+    if (badge) badge.textContent = `+${perMin}${tr('★/мин', '★/min')}`;
 }
 
 function startEconomyLoops() {
@@ -1632,16 +1632,16 @@ function updateTaskManagerLiveValues() {
             const dCell = document.getElementById(`tm-disk-${p.pid}`);
             const nCell = document.getElementById(`tm-net-${p.pid}`);
             if (cCell) { cCell.textContent = `${p.liveCpu.toFixed(1)}%`; cCell.className = heatClass(p.liveCpu, 3, 6); }
-            if (mCell) { mCell.textContent = `${p.liveMemMb} МБ`; mCell.className = heatClass(p.liveMemMb, 150, 300); }
-            if (dCell) { dCell.textContent = `${p.liveDisk.toFixed(1)} МБ/с`; dCell.className = heatClass(p.liveDisk, 0.5, 1.5); }
-            if (nCell) { nCell.textContent = `${p.liveNet.toFixed(1)} Мбит/с`; nCell.className = heatClass(p.liveNet, 0.5, 1.0); }
+            if (mCell) { mCell.textContent = `${p.liveMemMb} ${tr('МБ', 'MB')}`; mCell.className = heatClass(p.liveMemMb, 150, 300); }
+            if (dCell) { dCell.textContent = `${p.liveDisk.toFixed(1)} ${tr('МБ/с', 'MB/s')}`; dCell.className = heatClass(p.liveDisk, 0.5, 1.5); }
+            if (nCell) { nCell.textContent = `${p.liveNet.toFixed(1)} ${tr('Мбит/с', 'Mbps')}`; nCell.className = heatClass(p.liveNet, 0.5, 1.0); }
         });
     } else {
         const perfCpu = document.getElementById('tm-perf-cpu');
         const perfMem = document.getElementById('tm-perf-mem');
         const perfCnt = document.getElementById('tm-perf-cnt');
         if (perfCpu) perfCpu.textContent = `${displayCpuLoad}%`;
-        if (perfMem) perfMem.textContent = `${(totalMemMb / 1024).toFixed(1)} / 4,0 ГБ`;
+        if (perfMem) perfMem.textContent = `${(totalMemMb / 1024).toFixed(1)} / 4.0 ${tr('ГБ', 'GB')}`;
         if (perfCnt) perfCnt.textContent = `${visibleProcs.length}`;
         drawCpuGraph();
     }
@@ -2723,37 +2723,47 @@ function openSettings() {
 
 function startLiveCooldownTicker() {
     clearInterval(uiTickerInterval);
+    const cdWord = tr('Откат', 'CD');
+    const secUnit = tr('с', 's');
+    const useWord = tr('Применить', 'Activate');
+    const infWord = tr('Заразить', 'Infect');
+
     uiTickerInterval = setInterval(() => {
         const now = Date.now();
 
-        document.querySelectorAll('[data-use-skill]').forEach(btn => {
+        const skillButtons = document.querySelectorAll('[data-use-skill]');
+        for (let i = 0; i < skillButtons.length; i++) {
+            const btn = skillButtons[i];
             const id = btn.dataset.useSkill;
             const cost = btn.dataset.useCost || '0';
             const left = Math.max(0, Math.ceil(((skillCooldowns[id] || 0) - now) / 1000));
             if (left > 0) {
-                btn.disabled = true;
-                btn.textContent = `Откат ${left}с`;
+                if (!btn.disabled) btn.disabled = true;
+                const cdText = `${cdWord} ${left}${secUnit}`;
+                if (btn.textContent !== cdText) btn.textContent = cdText;
             } else {
                 if (btn.disabled) btn.disabled = false;
-                const readyText = `Применить (${cost}★)`;
+                const readyText = `${useWord} (${cost}★)`;
                 if (btn.textContent !== readyText) btn.textContent = readyText;
             }
-        });
+        }
 
         const infLeft = Math.max(0, Math.ceil((infectCooldownUntil - now) / 1000));
-        document.querySelectorAll('[data-infect-id]').forEach(btn => {
+        const infectButtons = document.querySelectorAll('[data-infect-id]');
+        for (let i = 0; i < infectButtons.length; i++) {
+            const btn = infectButtons[i];
             const rew = btn.dataset.reward || '2';
             if (infLeft > 0) {
-                btn.disabled = true;
-                btn.textContent = `Откат ${infLeft}с`;
+                if (!btn.disabled) btn.disabled = true;
+                const cdText = `${cdWord} ${infLeft}${secUnit}`;
+                if (btn.textContent !== cdText) btn.textContent = cdText;
             } else {
                 if (btn.disabled) btn.disabled = false;
-                const readyText = `Заразить (+${rew}★)`;
+                const readyText = `${infWord} (+${rew}★)`;
                 if (btn.textContent !== readyText) btn.textContent = readyText;
             }
-        });
-
-    }, 250);
+        }
+    }, 500);
 }
 
 function collectAllFolders(node = fsRoot, expPath = 'root', displayPrefix = '', out = []) {
@@ -6469,51 +6479,78 @@ const RU_TO_EN_PHRASES = [
     ['КБ', 'KB']
 ];
 
-function translateRuToEn(str) {
-    if (!IS_EN || !str || !/[А-Яа-яЁё]/.test(str)) return str;
-    let out = str;
-    for (const [ru, en] of RU_TO_EN_PHRASES) {
-        if (out.includes(ru)) out = out.split(ru).join(en);
+const CYRILLIC_RE = /[А-Яа-яЁё]/;
+let i18nPhraseMap = null;
+let i18nPhraseRegex = null;
+const i18nCache = new Map();
+
+function initPhraseRegex() {
+    if (i18nPhraseRegex) return;
+    i18nPhraseMap = new Map();
+    const sortedPhrases = [...RU_TO_EN_PHRASES].sort((a, b) => b[0].length - a[0].length);
+    const escapedKeys = [];
+    for (let i = 0; i < sortedPhrases.length; i++) {
+        const ru = sortedPhrases[i][0];
+        const en = sortedPhrases[i][1];
+        if (!i18nPhraseMap.has(ru)) {
+            i18nPhraseMap.set(ru, en);
+            escapedKeys.push(ru.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        }
     }
-    out = out.replace(/(\d)с\b/g, '$1s');
-    out = out.replace(/Стр (\d+), стлб (\d+)/g, 'Ln $1, Col $2');
-    out = out.replace(/из (\d+)/g, 'of $1');
+    i18nPhraseRegex = new RegExp(escapedKeys.join('|'), 'g');
+}
+
+function translateRuToEn(str) {
+    if (!IS_EN || !str || !CYRILLIC_RE.test(str)) return str;
+    if (i18nCache.has(str)) return i18nCache.get(str);
+
+    initPhraseRegex();
+    let out = str.replace(i18nPhraseRegex, (matched) => i18nPhraseMap.get(matched) || matched);
+    if (CYRILLIC_RE.test(out)) {
+        out = out.replace(/(\d)с\b/g, '$1s');
+        out = out.replace(/Стр (\d+), стлб (\d+)/g, 'Ln $1, Col $2');
+        out = out.replace(/из (\d+)/g, 'of $1');
+    }
+
+    if (i18nCache.size > 2000) {
+        i18nCache.clear();
+    }
+    i18nCache.set(str, out);
     return out;
 }
 
 let i18nObserver = null;
-let i18nMutating = false;
+const i18nObserverConfig = { childList: true, subtree: true, characterData: true };
 
 function translateElementTreeToEn(root) {
-    if (!IS_EN || !root || i18nMutating) return;
-    i18nMutating = true;
-    try {
-        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-        let node;
-        while ((node = walker.nextNode())) {
-            const parent = node.parentElement;
-            if (!parent) continue;
-            const tag = parent.tagName;
-            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
-            const val = node.nodeValue;
-            if (val && /[А-Яа-яЁё]/.test(val)) {
-                const trVal = translateRuToEn(val);
-                if (trVal !== val) node.nodeValue = trVal;
+    if (!IS_EN || !root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent) continue;
+        const tag = parent.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
+        const val = node.nodeValue;
+        if (val && CYRILLIC_RE.test(val)) {
+            const trVal = translateRuToEn(val);
+            if (trVal !== val) node.nodeValue = trVal;
+        }
+    }
+    if (root.querySelectorAll) {
+        const attrNodes = root.querySelectorAll('[placeholder], [title], [alt]');
+        for (let i = 0; i < attrNodes.length; i++) {
+            const el = attrNodes[i];
+            const attrs = ['placeholder', 'title', 'alt'];
+            for (let j = 0; j < attrs.length; j++) {
+                const attr = attrs[j];
+                const v = el.getAttribute(attr);
+                if (v && CYRILLIC_RE.test(v)) {
+                    const tv = translateRuToEn(v);
+                    if (tv !== v) el.setAttribute(attr, tv);
+                }
             }
         }
-        if (root.querySelectorAll) {
-            root.querySelectorAll('[placeholder], [title], [alt]').forEach(el => {
-                ['placeholder', 'title', 'alt'].forEach(attr => {
-                    const v = el.getAttribute(attr);
-                    if (v && /[А-Яа-яЁё]/.test(v)) {
-                        const tv = translateRuToEn(v);
-                        if (tv !== v) el.setAttribute(attr, tv);
-                    }
-                });
-            });
-        }
-    } finally {
-        i18nMutating = false;
     }
 }
 
@@ -6521,6 +6558,7 @@ function applyGameLanguage() {
     document.documentElement.lang = IS_EN ? 'en' : 'ru';
     if (!IS_EN) return;
 
+    initPhraseRegex();
     [...VIRUS_SKILL_TREE, ...AV_SKILL_TREE].forEach(branch => {
         if (EN_BRANCH_MAP[branch.id]) branch.label = EN_BRANCH_MAP[branch.id];
         branch.nodes.forEach(node => {
@@ -6535,31 +6573,44 @@ function applyGameLanguage() {
 
     if (!i18nObserver) {
         i18nObserver = new MutationObserver((mutations) => {
-            if (i18nMutating) return;
-            for (const m of mutations) {
-                if (m.type === 'characterData' && m.target.nodeValue && /[А-Яа-яЁё]/.test(m.target.nodeValue)) {
-                    const p = m.target.parentElement;
-                    if (p && p.tagName !== 'TEXTAREA' && p.tagName !== 'SCRIPT') {
-                        i18nMutating = true;
-                        m.target.nodeValue = translateRuToEn(m.target.nodeValue);
-                        i18nMutating = false;
-                    }
-                } else if (m.type === 'childList') {
-                    m.addedNodes.forEach(n => {
-                        if (n.nodeType === 1) translateElementTreeToEn(n);
-                        else if (n.nodeType === 3 && n.nodeValue && /[А-Яа-яЁё]/.test(n.nodeValue)) {
-                            const p = n.parentElement;
+            i18nObserver.disconnect();
+            try {
+                const elementsToTranslate = new Set();
+                for (let i = 0; i < mutations.length; i++) {
+                    const m = mutations[i];
+                    if (m.type === 'characterData') {
+                        const val = m.target.nodeValue;
+                        if (val && CYRILLIC_RE.test(val)) {
+                            const p = m.target.parentElement;
                             if (p && p.tagName !== 'TEXTAREA' && p.tagName !== 'SCRIPT') {
-                                i18nMutating = true;
-                                n.nodeValue = translateRuToEn(n.nodeValue);
-                                i18nMutating = false;
+                                const trVal = translateRuToEn(val);
+                                if (trVal !== val) m.target.nodeValue = trVal;
                             }
                         }
-                    });
+                    } else if (m.type === 'childList') {
+                        for (let j = 0; j < m.addedNodes.length; j++) {
+                            const n = m.addedNodes[j];
+                            if (n.nodeType === 1) {
+                                elementsToTranslate.add(n);
+                            } else if (n.nodeType === 3) {
+                                const val = n.nodeValue;
+                                if (val && CYRILLIC_RE.test(val)) {
+                                    const p = n.parentElement;
+                                    if (p && p.tagName !== 'TEXTAREA' && p.tagName !== 'SCRIPT') {
+                                        const trVal = translateRuToEn(val);
+                                        if (trVal !== val) n.nodeValue = trVal;
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
+                elementsToTranslate.forEach(el => translateElementTreeToEn(el));
+            } finally {
+                i18nObserver.observe(document.body, i18nObserverConfig);
             }
         });
-        i18nObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+        i18nObserver.observe(document.body, i18nObserverConfig);
     }
 }
 
