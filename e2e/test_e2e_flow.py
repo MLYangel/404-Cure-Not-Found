@@ -135,7 +135,3 @@ def test_e2e_bsod_critical_error_grants_virus_victory(base_url):
 
     virus_client.post(f"{base_url}/api/rooms/{code}/leave", timeout=5)
     av_client.post(f"{base_url}/api/rooms/{code}/leave", timeout=5)
-
-
-def test_intentional_failure_demo():
-    assert 1 == 2, "Намеренная ошибка для проверки остановки пайплайна до Production"
