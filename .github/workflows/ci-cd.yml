@@ -5,6 +5,9 @@ on:
     branches: [ "master" ]
   workflow_dispatch:
 
+env:
+  PYTHONUTF8: "1"
+
 jobs:
   build_and_unit_tests:
     name: "1. Сборка, проверка и unit-тесты"
